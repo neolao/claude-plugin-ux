@@ -90,3 +90,4 @@ Up one notch = next line; down = previous line. The order is model then effort: 
 ## Local testing
 
 Add the checkout as a marketplace inside a target project (`/plugin marketplace add <path>`, `/plugin install ux`), run `/ux:discover` there, and `/reload-plugins` after each edit.
+- Lessons from running cases: on macOS `sed -i` needs `sed -i ''` (a bare `-i` fails and leaves the file unchanged — re-read the frontmatter before an eval meant to test an `effort:` change). A grader with an "ignores X" claim must say that only a finding block counts and that a closing-note mention is fine, or the judge fails correct runs; and never write an "ignores" grader that forbids what another grader expects. A fixture's own components must not contain an unintended defect the agent can legitimately report.
