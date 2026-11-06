@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-consistency-no-scale-reports-departures-from-siblings
+description: >
+  review-consistency in audit mode on a small React app that has no token
+  file and no style.md, only an inventory. The siblings all use the same two
+  greys, one 6px radius and 8/16px paddings; the invite panel adds a third
+  grey and a 14px radius, re-implements the inventory's Dialog locally and
+  confirms with window.confirm where the project undoes from a toast — next
+  to values the siblings already use, a vendored stylesheet full of
+  literals, and wording and hover gaps other reviewers own, all of which
+  must stay unflagged. The closing line must name the absence of a scale.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

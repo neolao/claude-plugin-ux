@@ -2,8 +2,8 @@
 name: review-consistency
 description: Reviews one dimension — reuse of the project's tokens, components and patterns versus ad-hoc parallel styles. Read-only.
 model: claude-sonnet-5-5
-effort: medium
-version: 1.1.0
+effort: low
+version: 1.1.1
 ---
 
 # Agent: review-consistency

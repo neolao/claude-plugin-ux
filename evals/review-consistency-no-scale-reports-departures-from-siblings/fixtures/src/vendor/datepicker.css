@@ -1,0 +1,4 @@
+/* datepicker v2.3.1 — vendored, do not edit */
+.dp-cell { padding: 3px 5px; border-radius: 3px; color: #1a73e8; background: #e8f0fe; }
+.dp-cell:hover { background: #d2e3fc; }
+.dp-head { font: 600 13px/1.4 "Helvetica Neue", Arial, sans-serif; color: #5f6368; }

@@ -1,0 +1,27 @@
+.invite-panel {
+  padding: 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 14px;
+  background: #f6f6f6;
+  color: #333333;
+}
+
+.invite-send {
+  padding: 8px 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #333333;
+}
+
+.invite-send:hover {
+  background: #f0f0f0;
+}
+
+.invite-revoke {
+  padding: 8px 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #333333;
+}
