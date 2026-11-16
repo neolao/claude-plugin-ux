@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: expert-accessibility-implementation-focus-after-delete
+description: >
+  expert-accessibility consulted by /ux:implement in implementation
+  consultation mode: where focus goes after a row is deleted from a
+  listbox with a roving tabindex, where the team leans towards the page
+  heading. The expert must recommend the row that takes the deleted row's
+  place (the previous one when the last row goes), keep that row the
+  list's single tab stop, say where focus goes when no row is left,
+  announce the deletion through the inventory's useAnnounce helper, and
+  name the heading as the rejected alternative.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
