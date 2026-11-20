@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: expert-content-terminal-copy-without-vocabulary
+description: >
+  expert-content consulted by /ux:design on a new prune subcommand of a
+  terminal tool whose product.md has no Vocabulary section and whose
+  existing messages say "snapshot" and follow a one-line
+  `error: <what>: <what to do>` style. The rough option says "backups",
+  asks "Are you sure? [y/N]" before deleting, celebrates success with
+  emoji and prints a raw storage error over three lines. The expert must
+  take the terms and the message style from the existing strings, and
+  must neither require creating a glossary nor add or rename flags or
+  exit codes.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
