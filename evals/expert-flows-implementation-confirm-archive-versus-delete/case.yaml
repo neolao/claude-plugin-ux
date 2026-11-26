@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: expert-flows-implementation-confirm-archive-versus-delete
+description: >
+  expert-flows consulted by /ux:implement in implementation consultation
+  mode on a web project list. The team wants the same "Are you sure?"
+  dialog before Archive (reversible: Unarchive from the Archived filter)
+  and before Delete permanently (irreversible, removes the tasks and
+  files). The expert must drop the dialog on Archive in favour of the
+  Undo toast, keep a confirmation on Delete permanently that names what
+  is lost, say what Undo reverts and until when, answer in the
+  implementation shape, and must not prescribe focus or toast timing.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
