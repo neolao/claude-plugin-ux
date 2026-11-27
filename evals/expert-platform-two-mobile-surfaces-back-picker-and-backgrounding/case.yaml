@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: expert-platform-two-mobile-surfaces-back-picker-and-backgrounding
+description: >
+  expert-platform consulted by /ux:design on a mobile need shipped on two
+  surfaces (React Native, iOS and Android): a delivery driver reports
+  damage with photos. The rough option disables Android's system Back
+  during the form, picks photos from a custom in-app gallery behind full
+  photo-library access, shares the report through a custom panel, and
+  resets the form when the app comes back from the background. The
+  expert must judge each surface on its own, keep system Back, use the
+  OS photo picker and share sheet, keep the draft across backgrounding,
+  and must prescribe neither the upload's progress state nor touch
+  target sizes.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
