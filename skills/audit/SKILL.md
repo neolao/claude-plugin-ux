@@ -2,7 +2,7 @@
 name: audit
 description: Heuristic UX audit of the existing interface — captures, Nielsen pass, review agents — written as prioritized findings to .ux/audit/.
 argument-hint: "[optional: path, screen name, or area to audit — defaults to the whole UI]"
-version: 1.1.0
+version: 1.2.0
 model: claude-sonnet-5-5
 ---
 
@@ -22,7 +22,7 @@ Read `.ux/product.md` and `.ux/inventory.md` — if either is missing, **invoke 
 
 ## Step 3 — Fresh captures (best effort)
 
-As `/ux:discover` Step 3 (3 launch attempts maximum), saved under `.ux/captures/audit-YYYY-MM-DD/<screen-slug>[-state].png`. Capture non-happy states too: empty list, failed request, long name, narrow window. If nothing can be captured, continue on code only and say so in the report header.
+Launch the app from `product.md` Runs with — the `run` skill, else that command or URL with browser tools or a scriptable screenshot path, 3 launch attempts maximum; a line marked `(untested)` is tried like any other, a line saying `none found` means no attempt. Captures are saved under `.ux/captures/audit-YYYY-MM-DD/<screen-slug>[-state].png`. Capture non-happy states too: empty list, failed request, long name, narrow window. If nothing can be captured, continue on code only and say so in the report header.
 
 ## Step 4 — Heuristic pass (you)
 
