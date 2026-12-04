@@ -2,7 +2,7 @@
 name: discover
 description: Understand the application before designing — detect the UI stack, inventory screens, components and tokens, clarify users and goals, write .ux/product.md and .ux/inventory.md.
 argument-hint: "[optional: what the application is, in one sentence]"
-version: 1.1.0
+version: 1.1.1
 model: claude-sonnet-5-5
 ---
 
@@ -58,7 +58,7 @@ From `${CLAUDE_PLUGIN_ROOT}/templates/product.md` and `${CLAUDE_PLUGIN_ROOT}/tem
 `product.md`:
 - **Platform** — what the user runs, not what the code is written in: a web UI in Electron or Tauri is `desktop (Electron)` / `desktop (Tauri)`, never `web`; a Unity panel is `game-engine tool (Unity)` even when it is a Unity build; several surfaces (a web app and a mobile app, an editor tool also shipped standalone) are each listed with the folder that holds them. `expert-platform` applies one block per surface named here.
 - **Devices & input** — every input the UI handles (mouse + keyboard, touch, pen, gamepad) and the smallest width it is built for, with where that comes from: the smallest breakpoint found, the narrowest a panel docks, the phone widths targeted. `expert-visual` and `expert-platform` take widths and inputs from this line; the inventory's Breakpoints row only records the token values.
-- **Runs with** — the command or URL that worked in Step 3; when none did, the dev command found, marked `(untested)`. `/ux:audit` and `/ux:implement` launch the app from this line.
+- **Runs with** — the command or URL that worked in Step 3; when none did, the dev command found, marked `(untested)`; no command found, or no UI yet → `none found`, never a guessed one. `/ux:audit` and `/ux:implement` launch the app from this line.
 - **Vocabulary** — when the project has a glossary, the section opens with its path (`expert-content` and `review-content` look for it in `.ux/` and `CLAUDE.md`) and mirrors its terms; without one, the terms the UI strings and the README already use, and no invented definition.
 
 `inventory.md`:
