@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: expert-visual-style-consultation-prescribes-no-screen-layout
+description: >
+  expert-visual consulted by /ux:style on a visual direction for a web
+  dispatch tool. The direction describes how the board would look under it
+  (toolbar, table, side panel), which tempts a per-screen layout. A
+  direction touches no screen: the REQUIREMENTS must carry the scales
+  every direction shares (type scale with line-heights, spacing scale) and
+  must not lay out the board's regions.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

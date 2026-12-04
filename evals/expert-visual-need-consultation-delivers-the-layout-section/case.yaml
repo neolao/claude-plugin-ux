@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: expert-visual-need-consultation-delivers-the-layout-section
+description: >
+  expert-visual consulted by /ux:design on a need that adds a screen to a
+  web dispatch tool: the week's delays per driver for the fleet manager.
+  A need touches a screen, so the REQUIREMENTS must deliver the screen
+  template's Layout section — regions in reading order, the primary
+  action, the component each region reuses, and what happens at the
+  narrowest width the product lists.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
