@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-consistency-diff-given-as-files-sound-files-stay-clean
+description: >
+  review-consistency in diff mode on a change handed over as a file list,
+  with no diff, every line of the listed files counting as added. The
+  listed card takes every value from the tokens and its action from the
+  inventory's Button. Counting every line as added must not turn sound
+  lines into findings, and the agent must close with its "none" line
+  instead of asking for a diff.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

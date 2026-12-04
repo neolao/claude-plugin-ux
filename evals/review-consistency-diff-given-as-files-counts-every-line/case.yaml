@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-consistency-diff-given-as-files-counts-every-line
+description: >
+  review-consistency in diff mode on a change handed over as a file list,
+  with no diff (the way /ux:review passes a change outside a git repository
+  and /ux:implement its touched files): every line of the listed files
+  counts as added. The listed card has a padding off the spacing scale, a
+  literal color equal to a token's value and a local button that
+  re-implements the inventory's Button at size sm; a component the list
+  does not name is full of literals too and must stay unflagged. The agent
+  must review instead of asking for a diff.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
