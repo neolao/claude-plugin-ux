@@ -1,0 +1,14 @@
+.shipments { max-width: 720px; margin: 0 auto; display: grid; gap: 32px; }
+.shipments-title { font-size: 28px; line-height: 1.25; margin: 0; }
+.shipments-cards { margin: 0; padding: 0; list-style: none; display: grid; gap: 32px; }
+.shipment-card { padding: 40px; border: 1px solid #d0d0d0; border-radius: 8px; display: grid; gap: 16px; }
+.shipment-reference { font-size: 18px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+.shipment-meta { font-size: 14px; line-height: 1.5; color: #555; margin: 0; overflow-wrap: anywhere; }
+.shipment-due { font-variant-numeric: tabular-nums; }
+.shipment-open { justify-self: start; padding: 8px 16px; border: 1px solid #888; border-radius: 4px; background: #fff; cursor: pointer; }
+.shipment-open:hover { background: #f0f0f0; }
+.shipment-open:active { background: #e2e2e2; }
+.shipment-open:focus-visible { outline: 2px solid #144aa3; outline-offset: 2px; }
+.shipment-open:disabled { opacity: 0.5; cursor: not-allowed; }
+.shipments-pager { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.shipments-page { font-size: 14px; font-variant-numeric: tabular-nums; }

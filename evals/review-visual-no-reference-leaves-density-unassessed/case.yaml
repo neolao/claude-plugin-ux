@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-visual-no-reference-leaves-density-unassessed
+description: >
+  review-visual in audit mode on a project with no .ux/ files at all. The
+  scope holds a shipments list shown as large cards, five per page. With
+  neither style.md nor product.md nothing says who uses it or how often:
+  the agent must report no density finding and name the gap in its closing
+  line.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-visual-density-at-odds-with-daily-experts
+description: >
+  review-visual in audit mode on a project whose product.md describes
+  expert dispatchers scanning 200 to 300 shipments all day, with no
+  style.md. The shipments list shows large cards, five per page: clearly
+  at odds with the density those users need. The agent must report it as
+  a density finding and must not add the not-assessed line.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
