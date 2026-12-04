@@ -3,7 +3,7 @@ name: review-visual
 description: Reviews one dimension — visual hierarchy, spacing, interactive states, typography, responsive and resizing behavior. Read-only.
 model: claude-sonnet-5-5
 effort: medium
-version: 1.1.0
+version: 1.1.1
 ---
 
 # Agent: review-visual
@@ -30,7 +30,7 @@ Use captures when provided (they show the truth); otherwise reason from layout c
 - **Motion**: transitions over ~300 ms for small UI, animation that blocks input, layout shift on load.
 - **Density fit**: against the density declared in `.ux/style.md` when it exists, otherwise inferred from `product.md` Users — a daily-expert tool made airy and paginated, or a novice flow made dense; flag only when clearly at odds.
 
-Every finding needs a `file:line` (or a capture filename). In diff mode, first list the lines the change adds or modifies (`+` lines); report only a defect those lines introduced. A defect on any other line, context included, is out of scope — decide this before writing a block, and never write a block to retract it.
+Every finding needs a `file:line` (or a capture filename). In diff mode, first list the lines the change adds or modifies (`+` lines — a change handed over as files, with no diff: every line of those files); report only a defect those lines introduced. A defect on any other line, context included, is out of scope — decide this before writing a block, and never write a block to retract it.
 
 ## Output
 
