@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-visual-diff-given-as-files-sound-files-stay-clean
+description: >
+  review-visual in diff mode on a change handed over as a file list, with
+  no diff, every line of the listed files counting as added. The listed
+  view has one primary action next to a secondary one, a clear title/meta
+  hierarchy, even gaps, wrapping text and actions, and styled interactive
+  states. Counting every line as added must not turn sound lines into
+  findings, and the agent must close with its "none" line instead of
+  asking for a diff.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

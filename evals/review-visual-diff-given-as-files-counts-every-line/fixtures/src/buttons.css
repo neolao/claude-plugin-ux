@@ -1,0 +1,8 @@
+.btn { padding: 8px 16px; border: 1px solid #888; border-radius: 4px; background: #fff; cursor: pointer; }
+.btn:hover { background: #f0f0f0; }
+.btn:active { background: #e2e2e2; }
+.btn:focus-visible { outline: 2px solid #144aa3; outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: #1a5fd0; border-color: #1a5fd0; color: #fff; }
+.btn-primary:hover { background: #144aa3; }
+.btn-primary:active { background: #0f3a80; }

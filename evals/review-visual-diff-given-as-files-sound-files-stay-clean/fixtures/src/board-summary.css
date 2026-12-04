@@ -1,0 +1,6 @@
+.summary { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
+.summary-title { font-size: 24px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+.summary-meta { font-size: 14px; line-height: 1.5; color: #555; margin: 0; overflow-wrap: anywhere; }
+.summary-numbers { font-size: 14px; line-height: 1.5; color: #555; margin: 0; font-variant-numeric: tabular-nums; }
+.summary-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.summary-actions .btn { min-width: 96px; }

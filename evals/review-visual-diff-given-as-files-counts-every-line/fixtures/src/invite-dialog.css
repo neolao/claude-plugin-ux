@@ -1,0 +1,5 @@
+.invite-dialog { padding: 24px; max-width: 480px; display: grid; gap: 16px; }
+.invite-title { font-size: 20px; margin: 0; }
+.invite-pending { width: 560px; margin: 0; padding: 0; list-style: none; overflow: hidden; display: grid; gap: 8px; }
+.invite-pending-row { font-size: 14px; white-space: nowrap; }
+.invite-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
