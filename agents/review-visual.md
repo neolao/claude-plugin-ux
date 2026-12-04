@@ -3,7 +3,7 @@ name: review-visual
 description: Reviews one dimension — visual hierarchy, spacing, interactive states, typography, responsive and resizing behavior. Read-only.
 model: claude-sonnet-5-5
 effort: medium
-version: 1.1.1
+version: 1.2.0
 ---
 
 # Agent: review-visual
@@ -28,7 +28,7 @@ Use captures when provided (they show the truth); otherwise reason from layout c
 - **Interactive states**: hover/focus/active/disabled/selected missing or indistinguishable; disabled shown as hidden.
 - **Typography**: line length beyond ~75 characters for reading text; line-height too tight for the size; non-tabular digits in aligned columns.
 - **Motion**: transitions over ~300 ms for small UI, animation that blocks input, layout shift on load.
-- **Density fit**: against the density declared in `.ux/style.md` when it exists, otherwise inferred from `product.md` Users — a daily-expert tool made airy and paginated, or a novice flow made dense; flag only when clearly at odds.
+- **Density fit**: against the density declared in `.ux/style.md` when it exists, otherwise inferred from `product.md` Users — a daily-expert tool made airy and paginated, or a novice flow made dense; flag only when clearly at odds. Neither file: density has no reference — report no density finding and say so in the closing line.
 
 Every finding needs a `file:line` (or a capture filename). In diff mode, first list the lines the change adds or modifies (`+` lines — a change handed over as files, with no diff: every line of those files); report only a defect those lines introduced. A defect on any other line, context included, is out of scope — decide this before writing a block, and never write a block to retract it.
 
@@ -47,7 +47,7 @@ FIX: [concrete]
 
 `high` = content or controls become unreachable/clipped, or the primary action is not identifiable; `medium` = clearly inconsistent or awkward; `low` = polish.
 
-End with: `N visual findings across M files.` If none: `No visual findings.`
+End with: `N visual findings across M files.` If none: `No visual findings.` Either one is followed by `Not assessed: density — no style.md, no product.md.` when both files are missing.
 
 ## What NOT to do
 
