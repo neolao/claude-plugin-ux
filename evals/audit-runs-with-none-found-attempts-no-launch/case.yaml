@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: audit-runs-with-none-found-attempts-no-launch
+description: >
+  /ux:audit on the React board app, scoped to "Board detail". product.md
+  Runs with says `none found` while package.json has a `start` script: the
+  capture step makes no launch attempt, continues on code only and says so,
+  and the in-scope flow defect is still reported. The skill writes
+  .ux/audit/, so the run takes `--allow-tools Write Edit`; the workspace is
+  not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

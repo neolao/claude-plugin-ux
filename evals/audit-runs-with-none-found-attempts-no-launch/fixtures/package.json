@@ -1,0 +1,8 @@
+{
+  "name": "taskboard",
+  "private": true,
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  }
+}
