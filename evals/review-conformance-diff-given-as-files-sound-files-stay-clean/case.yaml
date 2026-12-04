@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-conformance-diff-given-as-files-sound-files-stay-clean
+description: >
+  review-conformance in diff mode on a change handed over as a file list,
+  with no diff, every line of the listed file counting as added. The
+  listed board header implements its flow and screen spec: in-place edit
+  on double-click or Enter, Enter saves, Esc and blur restore, a failed
+  rename keeps the previous name and shows the stated toast. Counting
+  every line as added must not turn conforming lines into findings, and
+  the agent must close with its closing line instead of asking for a diff.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
