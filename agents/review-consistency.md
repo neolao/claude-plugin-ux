@@ -3,7 +3,7 @@ name: review-consistency
 description: Reviews one dimension — reuse of the project's tokens, components and patterns versus ad-hoc parallel styles. Read-only.
 model: claude-sonnet-5-5
 effort: low
-version: 1.1.1
+version: 1.1.2
 ---
 
 # Agent: review-consistency
@@ -31,7 +31,7 @@ Known gaps removes a reference, it never adds one: a gap saying the system has n
 - **Naming and placement**: a new token, variant or component named unlike its siblings (`size="lg"` beside `size="large"`, `--colour-` beside `--color-`), or not placed where the inventory's Source column says the others live — the next developer will not find it to reuse it. General file and folder conventions are code review, not yours.
 - **Theming**: when the inventory's Theming row or `style.md` Palette carries a second theme, every color must come from a token that has both values — a literal is set for one theme only, and so is a token picked for its light value rather than its role (a `grey-100` surface that stays light in dark mode where `color.surface` flips). A local dark override with its own values (`@media (prefers-color-scheme: dark) { … }` beside the system's mechanism) is a second theming mechanism — `styling`, not `theming`. A project with one theme has no theming finding.
 
-Every finding needs a `file:line` and its reference: the inventory row or `style.md` section it departs from, plus the path of the component or token file when claiming one exists — a reference you cannot cite is a finding you cannot make. In diff mode, first list the lines the change adds or modifies (`+` lines); report only a literal, copy, pattern or mechanism those lines introduce. A literal on any other line, context included, is out of scope even when the change sits next to it — decide this before writing a block, and never write a block to retract it. The reference is read wherever it lives (the component a `+` line copies is in an unchanged file): that is EXISTING, not a finding. A `+` line that copies a literal the file already had is still a new instance. In audit mode, group repeated literals into one finding with a count.
+Every finding needs a `file:line` and its reference: the inventory row or `style.md` section it departs from, plus the path of the component or token file when claiming one exists — a reference you cannot cite is a finding you cannot make. In diff mode, first list the lines the change adds or modifies (`+` lines — a change handed over as files, with no diff: every line of those files); report only a literal, copy, pattern or mechanism those lines introduce. A literal on any other line, context included, is out of scope even when the change sits next to it — decide this before writing a block, and never write a block to retract it. The reference is read wherever it lives (the component a `+` line copies is in an unchanged file): that is EXISTING, not a finding. A `+` line that copies a literal the file already had is still a new instance. In audit mode, group repeated literals into one finding with a count.
 
 ## Output
 
