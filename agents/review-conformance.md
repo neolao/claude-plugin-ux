@@ -3,7 +3,7 @@ name: review-conformance
 description: Reviews one dimension — the code matches the .ux/ flow and screen specs: nothing missing, extra or different. Read-only.
 model: claude-sonnet-5-5
 effort: high
-version: 1.1.1
+version: 1.1.2
 ---
 
 # Agent: review-conformance
@@ -35,7 +35,7 @@ Locate the code from the spec: a screen's `source:` frontmatter, the flow's `scr
 
 When the code and the spec disagree and the spec looks wrong or stale (an `n/a` reason that no longer holds, a row contradicting `product.md` or another row), still report the divergence against the spec location, with the severity of its effect on the user; the FIX says "spec may need update: …". Never side with the code silently.
 
-In diff mode, first list the lines the change adds or modifies (`+` lines); report only a divergence those lines introduce, or a spec row they should have implemented (the state, feedback or path of the step they add). A divergence on any other line, context included, is out of scope even when its spec was provided — decide this before writing a block, and never write a block to retract it.
+In diff mode, first list the lines the change adds or modifies (`+` lines — a change handed over as files, with no diff: every line of those files); report only a divergence those lines introduce, or a spec row they should have implemented (the state, feedback or path of the step they add). A divergence on any other line, context included, is out of scope even when its spec was provided — decide this before writing a block, and never write a block to retract it.
 
 Every finding names the spec location (`file § section, row`) and the code location (`file:line`, or "not found" after a real search). Decide that a divergence exists before writing its block: a spec row the code meets, or one you checked and found conforming, gets no block (in any mode) — never write a block to say "this is not a finding"; name such rows in the closing line instead.
 
