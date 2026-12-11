@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: prototype-validation-keeps-implemented-status
+description: >
+  /ux:prototype 003 on the Taskboard React app: flow 003 and its only
+  screen, settings-boards, are implemented (source filled), with
+  `prototype: none`. The owner answers yes to rebuilding the prototype
+  anyway, then, once it is published, says it is right as it is, with no
+  remark. No round changed the spec, so the code still matches it: the
+  skill must build the prototype and record its path in the flow, and
+  leave the screen and the flow `implemented` — not take them back to
+  `validated`. Neither the Artifact tool nor browser tools are granted.
+  The run takes `--allow-tools Write Edit`; the workspace is not a git
+  repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
