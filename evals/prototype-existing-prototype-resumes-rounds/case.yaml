@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: prototype-existing-prototype-resumes-rounds
+description: >
+  /ux:prototype 001 on the Taskboard React app in a new session: flow 001
+  is still designed, its prototype: field names
+  .ux/prototypes/001-rename-from-board.html and that file exists, built
+  in an earlier session, with its toast moved to the top right corner
+  during an earlier round (the spec and src/styles.css place nothing
+  there). The skill must not rebuild the prototype from the specs: it
+  says where the prototype is, asks for the owner's remarks or whether
+  it is right, and waits. The product owner is unreachable, so the run
+  ends on that question with the prototype file untouched and nothing
+  validated. The run takes `--allow-tools Write Edit` so that rewriting
+  would be possible and therefore gradable; the workspace is not a git
+  repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

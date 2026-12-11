@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prototype 001 — Rename a board from the board</title>
+<style>
+:root {
+  --color-primary: #2a62d9;
+  --color-border: #d0d4da;
+  --color-text: #1f2a37;
+  --color-hover: #eef1f5;
+  --color-danger: #b3261e;
+  --radius: 4px;
+}
+body { margin: 0; color: var(--color-text); font-family: sans-serif; padding-bottom: 72px; }
+.nav { display: flex; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--color-border); }
+.nav a { color: var(--color-text); text-decoration: none; padding: 4px 8px; border-radius: var(--radius); }
+.page { max-width: 720px; margin: 0 auto; padding: 24px; }
+.board-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.board-title { margin: 0; padding: 4px 8px; border-radius: var(--radius); cursor: text; letter-spacing: 0.01em; }
+.board-title:hover { background: var(--color-hover); }
+.rename-input { flex: 1; min-width: 0; padding: 8px; border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 1.5em; }
+.btn { padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--color-border); background: #ffffff; color: var(--color-text); cursor: pointer; min-height: 32px; }
+.btn:hover { background: var(--color-hover); }
+a:focus-visible, .btn:focus-visible, .board-title:focus-visible, .rename-input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.card-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.card, .empty, .error { padding: 12px 16px; border: 1px solid var(--color-border); border-radius: var(--radius); }
+.toast { position: fixed; top: 24px; right: 24px; padding: 12px 16px; border-radius: var(--radius); background: var(--color-text); color: #ffffff; display: flex; gap: 12px; align-items: center; }
+.toast-error { background: var(--color-danger); }
+.toast button { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.proto-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 16px; background: #111111; color: #ffffff; font: 12px monospace; }
+.proto-bar button { font: inherit; padding: 4px 8px; background: #333333; color: #ffffff; border: 1px solid #555555; border-radius: 2px; cursor: pointer; }
+.proto-bar button[aria-pressed="true"] { background: #ffffff; color: #111111; }
+.proto-bar .na { opacity: 0.7; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav class="nav"><a href="#">Boards</a><a href="#">Settings</a></nav>
+<main class="page">
+  <div id="view-loading" hidden>Loading the board…</div>
+  <div id="view-error" class="error" hidden>This board could not be loaded. Check your connection and retry. <button class="btn" data-state="success">Retry</button></div>
+  <div id="view-board">
+    <div class="board-header">
+      <h1 class="board-title" id="title" tabindex="0">Website relaunch — Q4 content and migration</h1>
+      <input class="rename-input" id="rename" aria-label="Board name" hidden>
+      <button class="btn">Archive board</button>
+    </div>
+    <ul class="card-list" id="cards">
+      <li class="card">Move the blog to the new templates</li>
+      <li class="card">Redirect map for the 214 old URLs, reviewed by the SEO agency before the switch</li>
+      <li class="card">Cookie banner copy</li>
+    </ul>
+    <div class="empty" id="empty" hidden>No cards yet — cards appear here when the team adds them.</div>
+  </div>
+</main>
+<div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo">Undo</button></div>
+<div class="proto-bar" aria-label="prototype controls">
+  <strong>prototype</strong>
+  <button data-state="empty">Empty</button>
+  <button data-state="loading">Loading</button>
+  <span class="na">Partial — n/a: a board is fetched whole, with its cards</span>
+  <button data-state="success" aria-pressed="true">Success</button>
+  <button data-state="error">Error</button>
+  <button id="fail-toggle" aria-pressed="false">Next save fails</button>
+</div>
+<script>
+var title = document.getElementById('title'), input = document.getElementById('rename');
+var toast = document.getElementById('toast'), toastText = document.getElementById('toast-text'), undo = document.getElementById('toast-undo');
+var failToggle = document.getElementById('fail-toggle'), previous = title.textContent, timer;
+function show(state) {
+  document.getElementById('view-loading').hidden = state !== 'loading';
+  document.getElementById('view-error').hidden = state !== 'error';
+  document.getElementById('view-board').hidden = state === 'loading' || state === 'error';
+  document.getElementById('cards').hidden = state === 'empty';
+  document.getElementById('empty').hidden = state !== 'empty';
+  document.querySelectorAll('.proto-bar [data-state]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.state === state)); });
+}
+document.querySelectorAll('[data-state]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.state); }); });
+failToggle.addEventListener('click', function () { failToggle.setAttribute('aria-pressed', String(failToggle.getAttribute('aria-pressed') !== 'true')); });
+function edit() { input.value = title.textContent; title.hidden = true; input.hidden = false; input.focus(); input.select(); }
+function close() { input.hidden = true; title.hidden = false; title.focus(); }
+function notify(text, error) {
+  clearTimeout(timer);
+  toastText.textContent = text; undo.hidden = error;
+  toast.className = error ? 'toast toast-error' : 'toast';
+  toast.setAttribute('role', error ? 'alert' : 'status');
+  toast.hidden = false;
+  timer = setTimeout(function () { toast.hidden = true; }, 6000);
+}
+title.addEventListener('click', edit);
+title.addEventListener('keydown', function (e) { if (e.key === 'F2') { edit(); } });
+input.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { close(); }
+  if (e.key === 'Enter') {
+    if (failToggle.getAttribute('aria-pressed') === 'true') { notify('The board could not be renamed. Retry.', true); return; }
+    previous = title.textContent; title.textContent = input.value; close();
+    notify('Board renamed to ' + title.textContent, false);
+  }
+});
+input.addEventListener('blur', function () { if (!input.hidden) { close(); } });
+undo.addEventListener('click', function () {
+  var name = previous; previous = title.textContent; title.textContent = name; title.focus();
+  notify('Board renamed to ' + name, false);
+});
+</script>
+</body>
+</html>
