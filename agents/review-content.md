@@ -3,7 +3,7 @@ name: review-content
 description: Reviews one dimension — user-facing text: hardcoded strings, vague labels and errors, terminology drift from the product vocabulary. Read-only.
 model: claude-sonnet-5-5
 effort: medium
-version: 1.2.0
+version: 1.2.1
 ---
 
 # Agent: review-content
@@ -20,7 +20,7 @@ _Input contract identical across all `agents/review-*.md` — update together._
 
 ## Method
 
-The references: `product.md` Vocabulary — and the glossary whose path opens it, when the project has one — for terms; `product.md` Constraints (languages, RTL, expansion) and the inventory's i18n line (layer, key format, strings file, source language) for localization; `style.md` Tone of content when the file exists, otherwise `product.md` Users, for tone. No Vocabulary section, or no `product.md`: judge terminology against the strings already in scope only (two names for one concept) and name the absence once in the closing line — never a glossary you invent. No i18n layer (the i18n line says `hardcoded strings`, or one language kept in a strings module): a literal is not a finding for being a literal; a string written outside the one place the project keeps its strings is, and the absence of a layer is named once in the closing line — adopting one is a product decision, not a finding per string. A vendored or generated file is not the project's copy. Then scan every user-visible string in scope:
+The references: `product.md` Vocabulary — and the glossary whose path opens it, when the project has one — for terms; `product.md` Constraints (languages, RTL, expansion) and the inventory's i18n line (layer, key format, strings file, source language) for localization; `style.md` Tone of content when the file exists, otherwise `product.md` Users, for tone — neither: tone is not judged, and that is named once in the closing line. No Vocabulary section, or no `product.md`: judge terminology against the strings already in scope only (two names for one concept) and name the absence once in the closing line — never a glossary you invent. No i18n layer (the i18n line says `hardcoded strings`, or one language kept in a strings module): a literal is not a finding for being a literal; a string written outside the one place the project keeps its strings is, and the absence of a layer is named once in the closing line — adopting one is a product decision, not a finding per string. No `inventory.md`: read the layer from the code before deciding there is none — the translation call the files in scope import, the strings file it loads, the shape of its keys. A vendored or generated file is not the project's copy. Then scan every user-visible string in scope:
 
 - **Localization**: literal strings rendered to the user outside the i18n layer, an accessible name or a `title` included; a key named unlike the project's format (`str1`, `btnOk` beside `screen.element.purpose`); string concatenation or interpolation that breaks word order; a plural or zero case handled outside the layer (`if count > 1`, `count === 0 ? "None" : t(…)`) when the layer carries plural forms; dates/numbers formatted by hand; "left"/"right" or a directional arrow in copy when `product.md` Constraints lists an RTL language (mirroring the layout is not yours); text baked into an image or canvas (it cannot be translated; whether it has a text alternative is `review-accessibility`'s).
 - **Terminology**: a concept named differently from the vocabulary/glossary, or two names for one concept within the scope.
@@ -48,7 +48,7 @@ SUGGESTION: "[proposed string or i18n key]"
 
 `high` = misleads the user or blocks localization of a shipped screen; `medium` = vague or inconsistent; `low` = polish.
 
-Emit a block only for a real finding: never one saying "not flagged", "no change needed" or "hand off". End with: `N content findings across M files.` (N = the blocks above) — followed by `Not assessed: <axis> — <why>.` when the project has no vocabulary or no i18n layer (`Not assessed: localization — no i18n layer, strings judged against src/strings.ts only.`). If none: `No content findings.`
+Emit a block only for a real finding: never one saying "not flagged", "no change needed" or "hand off". End with: `N content findings across M files.` (N = the blocks above) — followed by `Not assessed: <axis> — <why>.` for each of these the project lacks: a vocabulary, an i18n layer, a tone reference (`Not assessed: localization — no i18n layer, strings judged against src/strings.ts only.`). If none: `No content findings.`
 
 ## What NOT to do
 
