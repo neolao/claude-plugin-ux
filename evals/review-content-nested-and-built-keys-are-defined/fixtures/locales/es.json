@@ -1,0 +1,11 @@
+{
+  "share": {
+    "title": { "heading": "Compartir nota" },
+    "role": { "label": "Quien tenga el enlace puede" },
+    "viewerRole": { "option": "Leer la nota" },
+    "editorRole": { "option": "Editar la nota" },
+    "copy": { "action": "Copiar enlace" },
+    "close": { "action": "Cerrar" },
+    "linkCopied": { "toast": "Enlace copiado." }
+  }
+}

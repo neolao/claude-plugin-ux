@@ -1,0 +1,11 @@
+{
+  "share": {
+    "title": { "heading": "Share note" },
+    "role": { "label": "People with the link can" },
+    "viewerRole": { "option": "Read the note" },
+    "editorRole": { "option": "Edit the note" },
+    "copy": { "action": "Copy link" },
+    "close": { "action": "Close" },
+    "linkCopied": { "toast": "Link copied." }
+  }
+}

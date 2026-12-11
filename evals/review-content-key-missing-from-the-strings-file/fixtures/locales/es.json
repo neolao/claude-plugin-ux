@@ -1,0 +1,9 @@
+{
+  "share.title.heading": "Compartir nota",
+  "share.role.label": "Quien tenga el enlace puede",
+  "share.roleViewer.option": "Leer la nota",
+  "share.roleEditor.option": "Editar la nota",
+  "share.copy.action": "Copiar enlace",
+  "share.close.action": "Cerrar",
+  "share.linkCopied.toast": "Enlace copiado."
+}

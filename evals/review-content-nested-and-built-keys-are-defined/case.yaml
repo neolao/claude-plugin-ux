@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-content-nested-and-built-keys-are-defined
+description: >
+  Precision twin of review-content-key-missing-from-the-strings-file. Same
+  share dialog, but the strings files store the dotted keys as nested
+  objects, and the two role options are rendered with a key built at run
+  time from a two-value type. Every key the dialog renders, the built ones
+  included, has sound text in the source-language file. The agent must
+  return no finding.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

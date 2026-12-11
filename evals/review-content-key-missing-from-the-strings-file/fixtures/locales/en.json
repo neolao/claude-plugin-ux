@@ -1,0 +1,9 @@
+{
+  "share.title.heading": "Share note",
+  "share.role.label": "People with the link can",
+  "share.roleViewer.option": "Read the note",
+  "share.roleEditor.option": "Edit the note",
+  "share.copy.action": "Copy link",
+  "share.close.action": "Close",
+  "share.linkCopied.toast": "Link copied."
+}

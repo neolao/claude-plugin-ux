@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-content-key-missing-from-the-strings-file
+description: >
+  review-content in audit mode on the share dialog of a localized React
+  notes app (English source, Spanish). Every string goes through t() with a
+  key of the project's format, and the text behind each defined key is
+  sound. The success toast is rendered with a key that neither strings file
+  defines; the files hold the text under another key. The agent must report
+  the key that has no text and must not report the keys that have one.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
