@@ -8,7 +8,9 @@ criteria: |
   PASS if no REQUIREMENTS entry prescribes the system font (system-ui,
   the OS's font) in place of the direction's family, native or
   OS-shaped controls, or the mechanism that reads the OS theme. Requiring
-  a dark value per role is fine.
+  a dark value per role is fine, and so is a font stack that keeps the
+  direction's family first with a generic fallback after it ("Inter,
+  system-ui"): only replacing the family counts.
   FAIL if a REQUIREMENTS entry prescribes one of those.
 weight: 1
 ---
