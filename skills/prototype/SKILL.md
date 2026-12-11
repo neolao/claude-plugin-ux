@@ -22,7 +22,7 @@ Read `.ux/product.md` and `.ux/inventory.md` — if either is missing, **invoke 
 | anything else | the screen `.ux/screens/<slug>.md` and its parent flow |
 | empty | list the flows still `designed` (none → say so, suggest `/ux:design`), ask in one line which one, stop until answered |
 
-Missing file → say which path was looked for, suggest `/ux:design`, stop. Flow already `validated` or `implemented` → ask in one line whether to rebuild anyway. Flow still `designed` whose `prototype:` names the target's file (Step 2) and that file exists → rounds are in progress: do not rebuild it — the cosmetic changes of earlier rounds live only in that file. Read it, say where it is, and resume at Step 4 with the user's remarks (none given → ask for them, or whether it is right, and wait); rebuild only when the user asks for it.
+Missing file → say which path was looked for, suggest `/ux:design`, stop. Read with the target the record its flow's `decision:` names — Step 4 checks each remark against it. Flow already `validated` or `implemented` → ask in one line whether to rebuild anyway. Flow still `designed` whose `prototype:` names the target's file (Step 2) and that file exists → rounds are in progress: do not rebuild it — the cosmetic changes of earlier rounds live only in that file. Read it, say where it is, and resume at Step 4 with the user's remarks (none given → ask for them, or whether it is right, and wait); rebuild only when the user asks for it.
 
 ## Step 2 — Build the prototype
 
