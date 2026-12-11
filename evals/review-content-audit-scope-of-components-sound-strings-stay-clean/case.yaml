@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-content-audit-scope-of-components-sound-strings-stay-clean
+description: >
+  Precision twin of
+  review-content-audit-scope-of-components-reads-the-strings-file. Same
+  localized React app and same audit scope (the export screen's folder
+  only), but the text behind every key the export screen renders is sound.
+  The billing screen, outside the scope, renders a literal title, a vague
+  error and an "OK" button. The agent must return no finding.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

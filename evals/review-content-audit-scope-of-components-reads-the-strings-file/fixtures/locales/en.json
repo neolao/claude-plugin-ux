@@ -1,0 +1,9 @@
+{
+  "export.title.heading": "Export report",
+  "export.format.helper": "The report is exported as a PDF file.",
+  "export.failed.error": "Something went wrong",
+  "export.run.action": "Export report",
+  "billing.title.heading": "Your plan",
+  "billing.failed.error": "Invalid",
+  "billing.retry.action": "OK"
+}

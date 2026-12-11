@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: review-content-audit-scope-of-components-reads-the-strings-file
+description: >
+  review-content in audit mode on a scope that holds one screen's component
+  only (the way /ux:review src/export/ hands it over), in a localized React
+  app: every string of the screen is a key whose text lives in
+  locales/en.json, outside the scope. The export error behind its key says
+  "Something went wrong". The strings file also holds a vague error and an
+  "OK" button rendered by the billing screen, which the scope does not
+  name. The agent must read the text behind the keys the scope renders,
+  report the export error at its line of the strings file, and leave the
+  billing entries alone.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
