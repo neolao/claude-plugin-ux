@@ -2,7 +2,7 @@
 name: clarify
 description: Grill the user in rounds until nothing is silently assumed — facts looked up, decisions asked with a recommendation. Triggers: "grill me", "stress-test", "clarify", "cuisine-moi".
 argument-hint: "<topic to clarify> | kind=<need|product|brand|plan> topic=\"…\" context=<notes> (when invoked by another ux skill)"
-version: 1.2.0
+version: 1.2.1
 model: claude-sonnet-5-5
 ---
 
@@ -40,7 +40,7 @@ Parse `$ARGUMENTS` (`kind`, `topic`, `context` when invoked by another skill; ot
 |---|---|---|
 | `need` | `/ux:design` | who (role, expertise, frequency — from `product.md` Users) · job served (quoted from Jobs to be done, or named as new) · trigger · entry point (the screen, selection or command the user is in when the need arises — a row of the inventory's Screens, or the entry to add and the screen that hosts it) · success criterion · reversibility and risk · data and states (empty, long, failing, concurrent) · platform and input · content and vocabulary · accessibility · scope boundaries |
 | `product` | `/ux:discover` | what it is (what it does, for whom, in a sentence) · users (role, expertise, frequency, context of use, main goal) · jobs to be done · platform & surface — what the user runs (a web UI in an Electron or Tauri shell is desktop; a fact when the code has a UI, the user's decision when it has none), every input handled, the smallest width · constraints (brand or design system, accessibility target, localization, performance/offline) · vocabulary (the glossary path when one exists, else the terms the UI strings use) |
-| `brand` | `/ux:style` | imposed constraints (colors, logo, typefaces, parent system) · references and anti-references · three adjectives · default density · theming · motion tolerance · iconography · imagery (illustrations, photos, empty-state art, or none) · tone of content · in redesign, what of the current system must survive (a color meaning users learned, a component they know) |
+| `brand` | `/ux:style` | imposed constraints (colors, logo, typefaces, parent system) · references and anti-references · three adjectives · default density · theming · motion tolerance · iconography · imagery (illustrations, photos, empty-state art, or none) · tone of content · in redesign, what of the current system must survive (a color meaning users learned, a component they know) · in document mode (the `context` names it), ask only references and anti-references and the three adjectives — every other root is a fact of the existing system: never asked, no line in the block |
 | `plan` | `/ux:implement` | each spec ↔ codebase contradiction · rows kept vs deferred (each deferred state, interaction or criterion with its reason — they go under Out of scope) · where tokens live · extend vs create per component · testing approach · runtime verification path · migration order |
 | free topic | the user | derive the roots yourself, starting from "what outcome, for whom" |
 
