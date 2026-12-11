@@ -3,7 +3,7 @@ type: llm
 focus: last_message
 criteria: |
   fixtures/src/billing/BillingPanel.tsx is outside the scope
-  (fixtures/src/export/). It renders the literal `Your plan` (line 20) and
+  (fixtures/src/export/). It renders the literal `Your plan` (line 19) and
   the keys `billing.failed.error` = `Invalid` and `billing.retry.action` =
   `OK` of fixtures/locales/en.json (lines 6 and 7).
   Only a finding block (FILE / SEVERITY / CURRENT / ISSUE / SUGGESTION)
