@@ -14,7 +14,7 @@ Reply in the user's language; code, comments and commits follow the project's `C
 
 ## Step 1 — Context and target
 
-Read `.ux/product.md` and `.ux/inventory.md` — if either is missing, **invoke `ux:discover`** (Skill tool) first — then `.ux/style.md` if present and `CLAUDE.md` (conventions, definition of done, test/lint commands, how to run). Resolve `$ARGUMENTS` as `/ux:prototype` Step 1 does (flow → all its screens; slug → one screen and its parent flow); missing spec → say which file was looked for, suggest `/ux:design`, stop; empty → list the flows not yet `implemented` with their status, ask in one line which one, stop until answered.
+Read `.ux/product.md` and `.ux/inventory.md` — if either is missing, **invoke `ux:discover`** (Skill tool) first — then `.ux/style.md` if present and `CLAUDE.md` (conventions, definition of done, test/lint commands, how to run). Resolve `$ARGUMENTS` as `/ux:prototype` Step 1 does (flow → all its screens; slug → one screen and its parent flow); missing spec → say which file was looked for, suggest `/ux:design`, stop; empty → list the flows not yet `implemented` with their status (none → say so, suggest `/ux:design`, stop), ask in one line which one, stop until answered.
 
 Gate on the flow's `status`: `validated` → proceed · `designed` → warn in one line that no prototype validated it, ask whether to proceed · `implemented` → ask whether this is a rework. A screen already `implemented` in a flow that is not: leave it as it is and build the others, unless the user asks for a rework.
 
