@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: expert-visual-sla-column-style-roles-loading-and-narrow-width
+description: >
+  expert-visual consulted by /ux:design on a web helpdesk queue whose
+  adopted style.md carries light and dark values and a compact density.
+  The rough option adds an SLA column drawn as a custom orange pill
+  hardcoded for the light theme next to the inventory's Badge, fills each
+  SLA cell with a spinner that grows the row while it loads, fixes column
+  widths that overflow the 1280 px laptop sideways, and slides a breach
+  banner in over 600 ms. The expert must add the tone to Badge rather
+  than a custom pill, take the warning role with its dark value, keep the
+  row height while loading, say which columns give way at 1280 px, hold
+  the banner to style.md Motion, and must prescribe neither the SLA
+  wording nor a failure state for the SLA request nor how the theme
+  setting is read.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
