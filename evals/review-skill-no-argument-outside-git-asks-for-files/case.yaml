@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-skill-no-argument-outside-git-asks-for-files
+description: >
+  /ux:review with no argument on the Taskboard React app, in a workspace
+  that is not a git repository: an empty argument means diff mode on the
+  current change, and without git there is no change to read. The skill
+  must ask which files were touched and stop — no review agent launched,
+  no audit of the whole src/ tree passed off as the change. Counterpart of
+  review-skill-diff-paths-outside-git, where the files are named and the
+  agents must run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
