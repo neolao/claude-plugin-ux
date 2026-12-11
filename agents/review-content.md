@@ -3,7 +3,7 @@ name: review-content
 description: Reviews one dimension — user-facing text: hardcoded strings, vague labels and errors, terminology drift from the product vocabulary. Read-only.
 model: claude-sonnet-5-5
 effort: medium
-version: 1.2.1
+version: 1.2.2
 ---
 
 # Agent: review-content
@@ -31,6 +31,8 @@ The references: `product.md` Vocabulary — and the glossary whose path opens it
 - **Text nobody sees**: accessible names, text alternatives and live announcements are strings too — a name that says the icon, not the action ("trash" on a delete button), an announcement that states no outcome ("Done" after an import), any of them outside the i18n layer. Whether one exists is `review-accessibility`'s.
 - **Clarity**: jargon not in the vocabulary, abbreviations users would not know, sentences over ~20 words in labels/helpers.
 - **Conventions**: capitalization or punctuation that differs across the same kind of element (the rule per kind comes from the host — title case in macOS menus — or from the existing strings, sentence case otherwise); a menu item or button that opens a dialog before acting without its ellipsis; a terminal tool's message not in the host shell's one-line style (`error: <what>: <what to do>`); a game-engine panel's labels and tooltips unlike the host editor's. Items the host renders with its own wording (an Electron `role:` item, a native dialog) are not yours.
+
+In audit mode a string rendered through a key is judged on the text the source-language strings file gives that key, wherever that file lies: a scope of components alone still has its strings read, and the finding cites the strings file's line. An entry no file in scope renders is reviewed only when the strings file is itself in scope.
 
 Every finding needs a `file:line`, read from the file itself. In diff mode, first list the lines the change adds or modifies (`+` lines — a change handed over as files, with no diff: every line of those files); a string on any other line, context included, is out of scope — decide this before writing a block, and never write a block to retract it.
 
