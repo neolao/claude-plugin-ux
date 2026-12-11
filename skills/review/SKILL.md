@@ -2,7 +2,7 @@
 name: review
 description: UI/UX review of a diff or path through the review agents (states, accessibility, content, consistency, visual, conformance); --fix applies High and Medium fixes.
 argument-hint: "[path… | diff [path…]] [--fix]"
-version: 1.1.0
+version: 1.1.1
 model: claude-sonnet-5-5
 ---
 
@@ -18,7 +18,7 @@ Read `.ux/product.md`, `.ux/inventory.md` and `.ux/style.md` if they exist (if n
 
 ## Step 2 — Scope
 
-`$ARGUMENTS` contains `--fix` → **fix mode**, strip it. A calling skill may add `exclusions: <paths or globs>` and `captures: <folder>` (`/ux:audit` Step 3, `/ux:implement` Step 5) — strip them too, they go to Step 3. What remains:
+`$ARGUMENTS` contains `--fix` → **fix mode**, strip it. A calling skill may add `exclusions: <paths or globs>` and `captures: <folder>` (`/ux:audit` Step 5, `/ux:implement` Step 6) — strip them too, they go to Step 3. What remains:
 
 - paths → **audit mode**: those paths, whole;
 - `diff` or empty → **diff mode** on the current change: the working tree, untracked files included, plus the branch's commits not on the default branch (`git diff $(git merge-base HEAD <default-branch>)`);
