@@ -47,7 +47,7 @@ Stop here and wait: the user needs to open the prototype — never go on to Step
 
 ## Step 5 — Validate
 
-When the user says it is right: `status: validated` in each screen prototyped, and in the flow once all its screens are; make sure every accepted deviation is in the specs — after validation **the specs describe the prototype exactly**. If the project is a git repository: stage `.ux/prototypes/`, `.ux/flows/`, `.ux/screens/` and commit `docs(ux): validate prototype NNN <title>`; if the user stops before validating, commit `wip(ux): prototype NNN` instead and say the flow is still `designed`.
+When the user says it is right: `status: validated` in each screen prototyped, and in the flow once all its screens are. A screen already `implemented` whose spec no round changed keeps `implemented` — the code still matches it, and `validated` would have `/ux:implement` build it again — and counts as validated for the flow; a flow whose screens all kept `implemented` keeps it too. An `implemented` screen whose spec a round changed becomes `validated`, its `source:` kept. Make sure every accepted deviation is in the specs — after validation **the specs describe the prototype exactly**. If the project is a git repository: stage `.ux/prototypes/`, `.ux/flows/`, `.ux/screens/` and commit `docs(ux): validate prototype NNN <title>`; if the user stops before validating, commit `wip(ux): prototype NNN` instead and say the flow is still `designed`.
 
 ## Step 6 — Report
 
