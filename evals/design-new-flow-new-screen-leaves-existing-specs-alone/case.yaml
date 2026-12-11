@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: design-new-flow-new-screen-leaves-existing-specs-alone
+description: >
+  /ux:design with a free-form need on the Taskboard React app: restore
+  an archived board from the Board archived page. No flow covers it, so
+  this is a new flow (004). The screen it touches, Board archived, is a
+  row of the inventory's Screens table
+  (`src/boards/BoardArchived.tsx`) with no spec yet: the skill must
+  write `.ux/screens/board-archived.md` from the template —
+  `status: designed`, `flow: 004`, `source:` from the inventory, every
+  States row filled — and leave the two existing specs (board-detail,
+  settings-boards) and the two existing flows exactly as they are.
+  Counterpart of design-new-flow-keeps-other-flows-rows-in-shared-spec,
+  same fixture, where the touched screen has a spec. AskUserQuestion is
+  not granted: the prompt supplies the product owner's answers. The run
+  takes `--allow-tools Write Edit`; the workspace is not a git
+  repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: design-new-flow-keeps-other-flows-rows-in-shared-spec
+description: >
+  /ux:design with a free-form need on the Taskboard React app: archive a
+  board from Settings › Boards. No flow covers the archive job, so this
+  is a new flow (004), not a redesign. The screen it touches,
+  settings-boards, already has a spec written by flow 003 (delete a
+  board): `status: implemented`, `flow: 003`,
+  `source: src/settings/SettingsBoards.tsx`, three Interactions rows and
+  five Content keys for the delete. The skill must update that spec in
+  place: add the archive rows, set `status: designed` and `flow: 004`,
+  keep `source:` and every delete row and key, and leave flow 003's file
+  and the board-detail spec as they are. AskUserQuestion is not granted:
+  the prompt supplies the product owner's answers. The run takes
+  `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
