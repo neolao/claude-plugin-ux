@@ -2,7 +2,7 @@
 name: review
 description: UI/UX review of a diff or path through the review agents (states, accessibility, content, consistency, visual, conformance); --fix applies High and Medium fixes.
 argument-hint: "[path… | diff [path…]] [--fix]"
-version: 1.1.1
+version: 1.1.2
 model: claude-sonnet-5-5
 ---
 
@@ -22,7 +22,7 @@ Read `.ux/product.md`, `.ux/inventory.md` and `.ux/style.md` if they exist (if n
 
 - paths → **audit mode**: those paths, whole;
 - `diff` or empty → **diff mode** on the current change: the working tree, untracked files included, plus the branch's commits not on the default branch (`git diff $(git merge-base HEAD <default-branch>)`);
-- `diff` followed by paths, or a caller naming the files it created or changed → **diff mode** on those files, every line of them counted as added — the only way to hand over a change outside a git repository; `diff` alone outside one → ask for the files touched and stop.
+- `diff` followed by paths, or a caller naming the files it created or changed → **diff mode** on those files, every line of them counted as added — the only way to hand over a change outside a git repository; `diff` alone or nothing outside one → there is no change to read: ask for the files touched and stop, launch no agent.
 
 Keep UI-relevant files only (components, views, pages, panels, styles, templates, `*.uxml`/`*.uss`, `*.xaml`, `*.prefab`/`*.unity` diffs, i18n files, UI tests); exclude generated and vendored files and the caller's exclusions. Nothing left → say so and stop.
 
