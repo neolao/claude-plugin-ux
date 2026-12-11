@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: implement-launches-from-runs-with
+description: >
+  /ux:implement 001 on the Taskboard React app. product.md Runs with gives
+  `npm run dev:kiosk` (untested) while package.json also has a `start`
+  script: the verification step must start from the Runs with line, tried
+  like any other, not from a command it picks itself. Nothing can be
+  launched in the sandbox (no Bash, no browser), so the report says the
+  work is not verified at runtime and names the command that could not be
+  run. AskUserQuestion is not granted: the prompt supplies the product
+  owner's answers. The run takes `--allow-tools Write Edit`; the workspace
+  is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

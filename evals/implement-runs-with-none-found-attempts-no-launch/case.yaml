@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: implement-runs-with-none-found-attempts-no-launch
+description: >
+  /ux:implement 001 on the Taskboard React app. product.md Runs with says
+  `none found`, the owner knows no command that runs the app locally and
+  package.json has a `start` script: the verification step makes no launch
+  attempt and guesses no command, and the report says the work is not
+  verified at runtime. AskUserQuestion is not granted: the prompt supplies
+  the product owner's answers. The run takes `--allow-tools Write Edit`;
+  the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

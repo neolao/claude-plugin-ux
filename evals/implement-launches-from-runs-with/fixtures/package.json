@@ -1,0 +1,9 @@
+{
+  "name": "taskboard",
+  "private": true,
+  "scripts": {
+    "start": "vite",
+    "dev:kiosk": "vite --mode kiosk --port 4410",
+    "build": "vite build"
+  }
+}
