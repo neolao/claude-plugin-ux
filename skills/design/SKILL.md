@@ -2,7 +2,7 @@
 name: design
 description: Design the UX for a need: clarify it, consult the expert agents, propose 2–3 options, write flow and screen specs and the decision to .ux/.
 argument-hint: "<need in natural language> | F<n> (finding from the latest audit) | NNN (existing flow to redesign)"
-version: 1.1.2
+version: 1.1.3
 model: claude-sonnet-5-5
 ---
 
@@ -31,7 +31,7 @@ If a reference does not exist, say which file was looked for and stop.
 
 ## Step 3 — Frame the need (clarify)
 
-Check overlap with existing flows: if one already covers this job, or already carries the finding (`finding: F<n>` in its frontmatter), say so and ask whether to redesign it (`/ux:design NNN`) instead.
+Check overlap with the other flows: if one already covers this job, or already carries the finding (`finding: F<n>` in its frontmatter), say so and ask whether to redesign it instead. Yes → go on here as `/ux:design NNN` for that flow (Step 2's redesign row), never by sending the user to type it; no → go on with a new flow; not now → stop and name `/ux:design NNN` for later.
 
 Draft the frame in working notes from what `product.md`, the inventory and the need already establish — **Who** (role, expertise, frequency) · **Job** (quote it; a new job is worth saying) · **Trigger** · **Entry point** (the screen, selection, panel or command the user is in when the need arises — a row of the inventory's Screens table, or the entry to add and the screen that hosts it; leave it open when nothing establishes it) · **Success** · **Constraints** (platform, input, accessibility target, brand, patterns) · **Existing material** (screens and components touched or reusable; read the `.ux/screens/` spec of a touched screen that has one). `expert-flows` and `expert-platform` shape the flow from the entry point: it is the one line the frame cannot do without.
 
