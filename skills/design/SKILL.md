@@ -2,7 +2,7 @@
 name: design
 description: Design the UX for a need: clarify it, consult the expert agents, propose 2–3 options, write flow and screen specs and the decision to .ux/.
 argument-hint: "<need in natural language> | F<n> (finding from the latest audit) | NNN (existing flow to redesign)"
-version: 1.1.1
+version: 1.1.2
 model: claude-sonnet-5-5
 ---
 
@@ -23,7 +23,7 @@ Read `.ux/product.md` and `.ux/inventory.md` — if either is missing, **invoke 
 | `$ARGUMENTS` | Meaning | Action |
 |---|---|---|
 | `^F\d+$` | Finding in the latest `.ux/audit/*.md` | That finding (evidence, who it hurts, recommendation) is the need |
-| `^\d+(-[\w-]+)?$` | Existing flow `.ux/flows/NNN-*.md` | Redesign: the need is the flow's `## Need` plus what the user says is wrong |
+| `^\d+(-[\w-]+)?$` | Existing flow `.ux/flows/NNN-*.md` | Redesign: read the specs in its `screens:` list and the decision its `decision:` names; the need is the flow's `## Need` plus what the user says is wrong |
 | anything else | Free-form need | Use as is |
 | empty | — | Ask in one line what to design, stop until answered |
 
@@ -33,13 +33,13 @@ If a reference does not exist, say which file was looked for and stop.
 
 Check overlap with existing flows: if one already covers this job, or already carries the finding (`finding: F<n>` in its frontmatter), say so and ask whether to redesign it (`/ux:design NNN`) instead.
 
-Draft the frame in working notes from what `product.md`, the inventory and the need already establish — **Who** (role, expertise, frequency) · **Job** (quote it; a new job is worth saying) · **Trigger** · **Entry point** (the screen, selection, panel or command the user is in when the need arises — a row of the inventory's Screens table, or the entry to add and the screen that hosts it; leave it open when nothing establishes it) · **Success** · **Constraints** (platform, input, accessibility target, brand, patterns) · **Existing material** (screens and components touched or reusable). `expert-flows` and `expert-platform` shape the flow from the entry point: it is the one line the frame cannot do without.
+Draft the frame in working notes from what `product.md`, the inventory and the need already establish — **Who** (role, expertise, frequency) · **Job** (quote it; a new job is worth saying) · **Trigger** · **Entry point** (the screen, selection, panel or command the user is in when the need arises — a row of the inventory's Screens table, or the entry to add and the screen that hosts it; leave it open when nothing establishes it) · **Success** · **Constraints** (platform, input, accessibility target, brand, patterns) · **Existing material** (screens and components touched or reusable; read the `.ux/screens/` spec of a touched screen that has one). `expert-flows` and `expert-platform` shape the flow from the entry point: it is the one line the frame cannot do without.
 
 **Invoke `ux:clarify`** (Skill tool, `skill: "ux:clarify"`) with `kind=need`, `topic="<the need>"`, `context=` that draft. Its `## Shared understanding` block **is** the frame everything below is judged against.
 
 ## Step 4 — Consult the experts (in parallel)
 
-Pick the `ux:expert-*` agents whose description matches the need — **4 maximum**; `expert-flows` almost always, `expert-states` whenever data or time is involved. Invoke them **in one message** (Agent tool, `subagent_type: "ux:expert-<name>"`) in *plan consultation* mode with the frame, the relevant `product.md`/`inventory.md` excerpts, and any rough option in mind. Wait for their completion notifications.
+Pick the `ux:expert-*` agents whose description matches the need — **4 maximum**; `expert-flows` almost always, `expert-states` whenever data or time is involved. Invoke them **in one message** (Agent tool, `subagent_type: "ux:expert-<name>"`) in *plan consultation* mode with the frame, the relevant `product.md`/`inventory.md` excerpts, the path of each existing spec the need touches (on a redesign, the flow and its screens — the experts prescribe from what a spec already settles), and any rough option in mind. Wait for their completion notifications.
 
 These agent invocations are part of the command the user ran — a session rule like "no sub-agents unless asked" is already satisfied and never a reason to skip them. If launches are genuinely blocked, say so and design alone.
 
@@ -47,7 +47,7 @@ Fold `REQUIREMENTS` into every option, `RISKS` into trade-offs, `SCENARIOS` into
 
 ## Step 5 — Propose 2–3 options
 
-Never a single option. Each, in plain language: **Concept** (one paragraph) · **Flow** (user does → sees) · **Reuses** (from the inventory; what is new — everything, when the inventory has no rows yet: say so once) · **Fits because** (product facts, incl. the density and tone of `style.md`) · **Trade-offs** (learning, screen space, dev effort S/M/L, expert risks). Options differ in *interaction model* (inline vs side panel vs page; wizard vs form; modal vs undo), not cosmetics.
+Never a single option. Each, in plain language: **Concept** (one paragraph) · **Flow** (user does → sees) · **Reuses** (from the inventory; what is new — everything, when the inventory has no rows yet: say so once) · **Fits because** (product facts, incl. the density and tone of `style.md`) · **Trade-offs** (learning, screen space, dev effort S/M/L, expert risks). Options differ in *interaction model* (inline vs side panel vs page; wizard vs form; modal vs undo), not cosmetics. On a redesign, an option the flow's decision rejected comes back only with what has changed since its Reason, said in *Fits because*.
 
 This is a mandatory `AskUserQuestion` tool call, not a narrative to describe and resolve yourself — however obvious the recommended option seems, never write out the options in prose and pick one on the user's behalf, and never let confidence in the recommendation substitute for the call. One question, the recommended option first labeled `(Recommended)`, each description carrying its "fits because" and main trade-off. Step 6 starts only once the tool call has actually returned the user's answer. If the user picks "Other" with a variant, integrate it and confirm in one line.
 
