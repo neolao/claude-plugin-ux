@@ -43,7 +43,7 @@ A short, scannable plan for a developer (file and component names welcome): scre
 
 One screen at a time, one state at a time: **Success → Empty → Loading → Partial → Error** — the happy path gives the structure, the others are where UX quality lives; never skip them because "the API rarely fails".
 
-- Reuse before extend before create. Tokens only — a missing token is added where the others live and recorded in the inventory later.
+- Reuse before extend before create. Tokens only — a missing token is added where the others live and recorded in the inventory later; no scale (Step 2) → the sibling values, no token added.
 - A row the approved plan defers (a state, an interaction, an acceptance criterion) is marked `deferred: <reason>` in its spec row before the review — `review-conformance` counts an unmarked gap as `missing`, a marked one never.
 - As soon as a screen's files exist, write them in its spec's `source:` — `/ux:review` finds the specs to check conformance against through that field; a screen left without it is reviewed against no spec.
 - Every user-facing string goes through the i18n layer the inventory names, keyed per the Content table, in that layer's source language; no i18n layer → one place for the screen's strings (a constants module beside it), never an i18n library adopted on the way — flagged in the report.
