@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-content-tone-from-product-users-without-style
+description: >
+  review-content in audit mode on the load list of a warehouse dispatch web
+  app with an i18n layer, a product.md whose Users are dispatchers working
+  daily under time pressure, and no style.md. One success toast cheers with
+  exclamation marks; the other strings are terse and precise. The tone
+  reference exists (product.md Users): the agent must report the cheering
+  toast, must not report the terse strings, and must not list tone as not
+  assessed.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

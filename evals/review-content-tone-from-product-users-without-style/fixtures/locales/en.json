@@ -1,0 +1,9 @@
+{
+  "loadList.title.heading": "Loads waiting",
+  "loadList.empty.hint": "No loads waiting. Booked loads appear here.",
+  "loadList.assign.action": "Assign load to dock {dock}",
+  "loadList.unassign.action": "Unassign load",
+  "loadList.assigned.toast": "Woohoo, load assigned to dock {dock}! You're on a roll!",
+  "loadList.unassigned.toast": "Load unassigned.",
+  "loadList.assignFailed.error": "Load not assigned: the dock was taken. Pick another dock."
+}

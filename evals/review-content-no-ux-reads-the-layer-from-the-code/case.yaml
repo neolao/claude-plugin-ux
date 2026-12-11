@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: review-content-no-ux-reads-the-layer-from-the-code
+description: >
+  review-content in audit mode on a small React recipe app that has no .ux/
+  directory at all (the way /ux:review runs before /ux:discover). Every
+  component takes its text from t() in src/i18n.ts, fed by locales/en.json,
+  except one screen title written as a literal. The success toasts all end
+  with an exclamation mark and nothing in the project states a tone. The
+  agent must find the translation layer in the code and report the literal,
+  must not claim the project has no i18n layer, must not report the toasts
+  as a tone departure, and must name the missing tone reference in its
+  closing line.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

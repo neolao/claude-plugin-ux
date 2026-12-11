@@ -1,0 +1,9 @@
+{
+  "loadList.title.heading": "Oczekujące ładunki",
+  "loadList.empty.hint": "Brak oczekujących ładunków. Zarezerwowane ładunki pojawią się tutaj.",
+  "loadList.assign.action": "Przypisz ładunek do doku {dock}",
+  "loadList.unassign.action": "Cofnij przypisanie ładunku",
+  "loadList.assigned.toast": "Hurra, ładunek przypisany do doku {dock}! Świetnie ci idzie!",
+  "loadList.unassigned.toast": "Cofnięto przypisanie ładunku.",
+  "loadList.assignFailed.error": "Ładunek nieprzypisany: dok został zajęty. Wybierz inny dok."
+}

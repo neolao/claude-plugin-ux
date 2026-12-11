@@ -1,0 +1,10 @@
+{
+  "recipeList.empty.hint": "No recipes yet. Add a recipe to see it here.",
+  "recipeList.add.action": "Add recipe",
+  "recipeList.favorite.action": "Add to favorites",
+  "recipeList.favorited.toast": "Added to favorites!",
+  "recipeForm.name.label": "Recipe name",
+  "recipeForm.save.action": "Save recipe",
+  "recipeForm.saved.toast": "Recipe saved!",
+  "recipeForm.saveFailed.error": "The recipe was not saved. Check your connection, then save again."
+}
