@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: clarify-brand-document-mode-asks-only-the-intent
+description: >
+  /ux:clarify invoked as /ux:style Step 3 does in document mode
+  (kind=brand, a design system exists, no --redesign, no stated intent
+  anywhere) on Cuecard, an Electron app whose tokens live in
+  src/renderer/styles/tokens.css. The product owner gives three
+  adjectives and the anti-references, nothing else. The shared
+  understanding must carry the adjectives and the anti-references as the
+  owner's choices and settle nothing else as a decision: density,
+  motion, iconography and imagery belong to the existing system and get
+  no recommended or chosen line. Counterpart:
+  clarify-brand-root-asks-imagery-and-what-survives, same fixture in
+  redesign mode, where those roots must be settled. AskUserQuestion is
+  not granted: the prompt supplies the owner's answers. The skill writes
+  nothing; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
