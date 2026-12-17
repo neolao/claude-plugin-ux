@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-accessibility-target-none-stated-clean-scope-names-the-assumed-level
+description: >
+  review-accessibility in audit mode on a dispatch tool whose product.md
+  states no accessibility target. The scope holds a confirmation built on
+  the inventory's Dialog and a labelled note form that announces its save
+  through the inventory's live-region helper. The agent must write no
+  block for either, and its closing line, whichever form it takes, must
+  still say that no target is stated and that the review judged against
+  WCAG 2.2 AA.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

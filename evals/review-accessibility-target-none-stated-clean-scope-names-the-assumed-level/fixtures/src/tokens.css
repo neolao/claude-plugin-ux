@@ -1,0 +1,10 @@
+:root {
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-border: #767676;
+  --color-focus: #005fcc;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-20: 1.25rem;
+}
