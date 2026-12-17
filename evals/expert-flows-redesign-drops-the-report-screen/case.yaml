@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-flows-redesign-drops-the-report-screen
+description: >
+  expert-flows consulted by /ux:design on the redesign of an implemented
+  desktop flow, 002 (a four-step import: file, columns, rows, report).
+  The need makes the column step conditional and replaces the Import
+  report window by a toast on the Patch view. The expert must start from
+  the flow's own table: keep the file and rows steps as they are, say
+  that the column step changes and the report step goes, and name the
+  Import report screen, which no step reaches any more, as left behind.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

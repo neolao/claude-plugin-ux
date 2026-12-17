@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: expert-flows-redesign-changes-one-step-keeps-every-screen
+description: >
+  expert-flows consulted by /ux:design on the redesign of an implemented
+  desktop flow, 002 (a four-step import: file, columns, rows, report).
+  The need only makes the column step conditional; the report stays.
+  The expert must keep the three other steps as they are and must not
+  report any screen as left behind or to be removed. Precision twin of
+  expert-flows-redesign-drops-the-report-screen.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
