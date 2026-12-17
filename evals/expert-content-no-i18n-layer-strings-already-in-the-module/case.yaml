@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: expert-content-no-i18n-layer-strings-already-in-the-module
+description: >
+  Precision twin of
+  expert-content-no-i18n-layer-strings-go-to-the-existing-module: the same
+  choir library application, but the rough option already adds its three
+  strings to src/strings.ts under loanDialog.title, loanDialog.lendAction
+  and notice.copyLent. The expert must not ask to move the strings, to
+  rename those entries to another format, or to adopt an i18n library.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: expert-content-no-i18n-layer-strings-go-to-the-existing-module
+description: >
+  expert-content consulted by /ux:design on lending a copy in a choir
+  library application with one language and no i18n layer: the inventory
+  says every UI string lives in src/strings.ts, whose entries are nested
+  per screen (scoreList.title, notice.saveFailed). The rough option keeps
+  the dialog's strings in a new constants file beside the dialog, named
+  LOAN_TITLE, LOAN_OK, LOAN_DONE. The expert must send the strings to
+  src/strings.ts, name them as that module names its entries, and must not
+  prescribe an i18n library.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
