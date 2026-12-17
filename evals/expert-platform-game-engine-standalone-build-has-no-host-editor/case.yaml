@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-platform-game-engine-standalone-build-has-no-host-editor
+description: >
+  expert-platform consulted by /ux:design on a Unity UI shipped as a
+  standalone build (a store-layout application, Windows and macOS):
+  duplicating the selected shelves. The rough option records the
+  duplication with the Unity editor's Undo and draws a property with an
+  EditorGUILayout field. The expert must put the duplication on the
+  application's own undo stack and use its runtime fields, since neither
+  editor mechanism exists in a build.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

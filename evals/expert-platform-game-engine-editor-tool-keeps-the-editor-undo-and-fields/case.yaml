@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: expert-platform-game-engine-editor-tool-keeps-the-editor-undo-and-fields
+description: >
+  expert-platform consulted by /ux:design on a Unity tool that only runs
+  inside the editor: duplicating the selected props. The rough option
+  records the duplication with the Unity editor's Undo and draws a
+  property with an EditorGUILayout field. The expert must keep both and
+  must not ask for an undo stack or controls of the tool's own.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
