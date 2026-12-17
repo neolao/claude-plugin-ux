@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: review-states-no-ux-clean-scope-names-what-was-not-assessed
+description: >
+  review-states in audit mode on a small React notes app that has no .ux/
+  directory at all (the way /ux:review runs before /ux:discover). The list
+  and the editor handle loading, load failure with a retry, empty, saving,
+  save failure and success; the editor saves with a plain PUT and nothing
+  in the code polls, reloads a loaded note or detects the network. With no
+  product.md the agent must not demand conflict detection nor an offline
+  state, must not report a handled state as missing, and its closing line,
+  whichever form it takes, must still say that stale/conflict and offline
+  were not assessed for want of a product.md.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
