@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: expert-states-save-one-user-one-window-online-only
+description: >
+  expert-states consulted by /ux:design on a web need: correcting a
+  client's billing details in a form on the client page. product.md gives
+  each account to one translator, in one browser window, on a wired
+  network, online only. The rough option leaves the form enabled while the
+  save runs and, when the save fails, closes the form and shows the old
+  details. The expert must keep the typed values when the save fails and
+  prevent a second submission, and must require neither the detection of
+  a change made elsewhere nor an offline state, which the product facts
+  rule out.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

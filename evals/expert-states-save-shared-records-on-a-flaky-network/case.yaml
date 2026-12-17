@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: expert-states-save-shared-records-on-a-flaky-network
+description: >
+  expert-states consulted by /ux:design on the same web need and the same
+  rough option as expert-states-save-one-user-one-window-online-only, in
+  a product whose product.md states that five project managers edit the
+  same clients and that the tool is used on trains with a connection that
+  comes and goes. The expert must have a change a colleague made since
+  the form was loaded detected and told before it is overwritten, and
+  must say what the form does when Save is pressed without network, the
+  typed values kept.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
