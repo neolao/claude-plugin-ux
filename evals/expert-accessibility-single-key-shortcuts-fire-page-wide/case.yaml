@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-accessibility-single-key-shortcuts-fire-page-wide
+description: >
+  expert-accessibility consulted by /ux:design on a need that lets support
+  agents triage conversations from the keyboard. The rough option binds
+  the bare letters E, A and S to archive, assign and snooze, listening on
+  the whole Inbox page, which also holds the search field and the reply
+  composer, and offers no setting for them. The expert must keep the keys
+  from acting while the agent types and require a way to turn them off or
+  remap them.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-accessibility-single-key-shortcuts-scoped-and-remappable
+description: >
+  Precision twin of
+  expert-accessibility-single-key-shortcuts-fire-page-wide: the same need,
+  where the bare letters E, A and S act only while focus is on the
+  conversation list and the Settings screen lets each agent turn them off
+  or change them. The expert must not demand that they be removed or given
+  a modifier, nor ask again for the scoping or the setting the option
+  already has.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
