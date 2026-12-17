@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-platform-mobile-swipe-and-long-press-beside-visible-controls
+description: >
+  expert-platform consulted by /ux:design on a mobile need (React Native,
+  iOS and Android): a support agent archives settled conversations from
+  the inbox. The rough option archives from the row's trailing button
+  and enters multi-selection from a header button; the swipe and the
+  long press are second ways in. The expert must not report a gesture
+  as the only way to an action, demand a control the option already
+  has, or ask to drop the gestures.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

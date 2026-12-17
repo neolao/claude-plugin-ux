@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-platform-mobile-swipe-and-long-press-are-the-only-way-in
+description: >
+  expert-platform consulted by /ux:design on a mobile need (React Native,
+  iOS and Android): a support agent archives settled conversations from
+  the inbox. The rough option archives a conversation by swiping its row
+  and enters multi-selection by long-pressing a row; no control on
+  screen does either. The expert must require a visible one-tap control
+  for archiving and one for entering selection, and keep the swipe as
+  the shortcut its users expect.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
