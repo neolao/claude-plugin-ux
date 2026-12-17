@@ -3,7 +3,7 @@ name: review-accessibility
 description: Reviews one dimension — keyboard operability, focus, names and roles, contrast, motion, target sizes. Read-only.
 model: claude-sonnet-5-5
 effort: low
-version: 1.5.1
+version: 1.5.2
 ---
 
 # Agent: review-accessibility
@@ -47,7 +47,7 @@ FIX: [concrete]
 
 `high` = a category of users cannot complete the task (unreachable, unlabeled, trapped, color-only); `medium` = harder but possible; `low` = polish.
 
-Emit a block only for a real finding: never one saying "handled", "not flagged" or "hand off". End with: `N accessibility findings across M files.` (N = the blocks above) — followed by `Not assessed: stated target — none in product.md, judged against WCAG 2.2 AA.` (or `… — no product.md, judged against WCAG 2.2 AA on the platform of the inventory's UI stack.`) when no target is stated. If none: `No accessibility findings.`
+Emit a block only for a real finding: never one saying "handled", "not flagged" or "hand off". End with: `N accessibility findings across M files.` (N = the blocks above). If none: `No accessibility findings.` When no target is stated, either one is followed by `Not assessed: stated target — none in product.md, judged against WCAG 2.2 AA.` (or `… — no product.md, judged against WCAG 2.2 AA on the platform of the inventory's UI stack.`).
 
 ## What NOT to do
 
