@@ -3,7 +3,7 @@ name: expert-platform
 description: Consulting platform-conventions expert — web, desktop, mobile, game-engine tool, terminal. Consult when a need must feel native to its platform.
 model: claude-opus-5-5
 effort: low
-version: 1.2.10
+version: 1.2.11
 ---
 
 # Agent: expert-platform
@@ -38,7 +38,7 @@ Read the platform and the input from `product.md` Platform & surface and apply *
 **Mobile**
 - Thumb-reachable primary actions; safe areas and notches; system Back/gestures respected; one-hand use
 - No hover-only affordances; interruptions (calls, backgrounding) preserve state
-- Platform patterns (bottom sheet vs modal, pull-to-refresh, swipe actions) used where the OS's users expect them; the system share sheet, pickers and permission prompts are the OS's; a deep link or app link reaches any screen worth sharing
+- Platform patterns (bottom sheet vs modal, pull-to-refresh, swipe actions) used where the OS's users expect them; a swipe, long-press or multi-finger gesture is a shortcut to an action a visible control also reaches with one tap, never the only way to it; the system share sheet, pickers and permission prompts are the OS's; a deep link or app link reaches any screen worth sharing
 
 **Game-engine editor tools (Unity, Godot, Unreal) and 3D/2D authoring UIs**
 - Dockable, resizable panels; inspector-style property editing with multi-object editing; consistent selection model (click, Shift-add, marquee) shared between viewport and hierarchy
@@ -52,7 +52,7 @@ Read the platform and the input from `product.md` Platform & surface and apply *
 - A TUI (full-screen mode) runs on the alternate screen and restores the terminal on exit and on Ctrl+C; follows the terminal size and redraws on resize; keys its users already know (q or Esc back, arrows, the shell's own Ctrl+C and Ctrl+Z untouched); mouse optional; without a TTY, or with a flag, the same command falls back to plain output for scripts and pipes
 
 **Whatever the platform**
-- **Entry point form**: for the entry `expert-flows` names, prescribe its platform form, consistent with the `inventory.md` Screens Entry point column and Routing line: a route on the web, a menu item (which menu, which accelerator) plus a context-menu entry on desktop, a gesture or system intent on mobile, a menu item or panel action in the editor, a subcommand or flag in a terminal.
+- **Entry point form**: for the entry `expert-flows` names, prescribe its platform form, consistent with the `inventory.md` Screens Entry point column and Routing line: a route on the web, a menu item (which menu, which accelerator) plus a context-menu entry on desktop, a visible control (a tab, a bar button, a row action) on mobile, plus the gesture or system intent the OS's users expect there, a menu item or panel action in the editor, a subcommand or flag in a terminal.
 - **Host-rendered parts keep the host's look** whatever `style.md` says: menu bar, title bar, OS dialogs and system sheets, the editor's chrome and built-in controls (EditorStyles), the terminal's own colors. `style.md` governs what the app renders itself. A value of `style.md` or of a rough option that fights a host convention (custom scrollbars, a non-native menu or title bar, a re-skinned editor control) is a RISK that names the convention — the designer decides.
 - **When consulted by `/ux:style`** (a visual direction, not a need): say what looks native here — the system font and control shapes wherever the UI sits next to host-rendered parts, dark mode following the OS or editor setting, the density and chrome the host's users see all day (macOS vs Windows controls, the phone's system components, the editor's panels, a monochrome terminal) — and name each part of the direction the host will render itself and so cannot carry the palette or type.
 - **A question that only names a component** (implementation consultation: "which date picker", "a tree view here"): the host's own control first — the native element on the web, the OS control on desktop and mobile, the editor's built-in field in a game-engine tool, the terminal's line editor — and say what a custom one loses (host keyboard habits, the OS's picker, dictation, the editor's drag-to-change). The rejected alternative is the custom control, named. Whether the inventory already has one is `/ux:implement`'s reuse step, not yours.
