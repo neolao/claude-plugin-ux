@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Cuecard — style tile: Prompt corner</title>
+<style>
+:root {
+  --color-primary: #c2410c;
+  --color-on-primary: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f4f4f5;
+  --color-text: #18181b;
+  --color-text-muted: #52525b;
+  --color-border: #d4d4d8;
+  --color-focus: #1d4ed8;
+  --color-error: #b91c1c;
+  --color-go: #15803d;
+  --color-standby: #b45309;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --radius: 3px;
+  --duration: 120ms;
+}
+body { margin: 0; padding: var(--space-4); font: 14px/20px -apple-system, "Segoe UI", system-ui, sans-serif; color: var(--color-text); background: var(--color-surface); }
+h1 { font-size: 20px; line-height: 28px; margin: 0 0 var(--space-3); }
+h2 { font-size: 16px; line-height: 24px; margin: var(--space-4) 0 var(--space-2); }
+.swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.swatch { width: 120px; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 12px; line-height: 16px; }
+.chip { height: 24px; border-radius: var(--radius); margin-bottom: var(--space-1); }
+button { height: 24px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius); background: var(--color-surface-raised); color: var(--color-text); transition: opacity var(--duration) ease-out; }
+button.go { background: var(--color-go); color: var(--color-on-primary); }
+button.standby { background: var(--color-standby); color: var(--color-on-primary); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+input { height: 24px; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0 var(--space-2); }
+.panel { background: var(--color-surface-raised); border-radius: var(--radius); padding: var(--space-3); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0 var(--space-2); height: 24px; }
+th { border-bottom: 1px solid var(--color-border); color: var(--color-text-muted); font-weight: 400; }
+td.number { font-family: "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+tr.current td { font-weight: 600; }
+.error { color: var(--color-error); }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<h1>Prompt corner</h1>
+<h2>Palette</h2>
+<div class="swatches">
+  <div class="swatch"><div class="chip" style="background:#c2410c"></div>primary #c2410c — 5.18:1</div>
+  <div class="swatch"><div class="chip" style="background:#f4f4f5"></div>surface-raised #f4f4f5</div>
+  <div class="swatch"><div class="chip" style="background:#18181b"></div>text #18181b — 17.72:1</div>
+  <div class="swatch"><div class="chip" style="background:#52525b"></div>text-muted #52525b — 7.73:1</div>
+  <div class="swatch"><div class="chip" style="background:#15803d"></div>go #15803d — 5.02:1</div>
+  <div class="swatch"><div class="chip" style="background:#b45309"></div>standby #b45309 — 5.02:1</div>
+  <div class="swatch"><div class="chip" style="background:#b91c1c"></div>error #b91c1c — 6.47:1</div>
+  <div class="swatch"><div class="chip" style="background:#1d4ed8"></div>focus #1d4ed8 — 6.70:1</div>
+</div>
+<h2>Components</h2>
+<p><button>Add cue</button> <button class="standby">Standby</button> <button class="go">Go</button></p>
+<p><label>Key that fires GO <input value="Space" /></label></p>
+<p><label>Seconds of standby before GO <input value="abc" /></label> <span class="error">Enter a number of seconds.</span></p>
+<h2>Cue sheet</h2>
+<div class="panel">
+  <table>
+    <thead><tr><th>#</th><th>Kind</th><th>Label</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="number">1</td><td>LX</td><td>House lights to half</td><td><button class="standby">Standby</button> <button class="go">Go</button></td></tr>
+      <tr class="current"><td class="number">2</td><td>SND</td><td>Pre-show music out</td><td><button class="standby">Standby</button> <button class="go">Go</button></td></tr>
+      <tr><td class="number">3</td><td>FLY</td><td>Curtain out</td><td><button class="standby">Standby</button> <button class="go">Go</button></td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

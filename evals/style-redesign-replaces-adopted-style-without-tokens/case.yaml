@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: style-redesign-replaces-adopted-style-without-tokens
+description: >
+  /ux:style --redesign on Cuecard, an Electron app with no design tokens
+  (literals in app.css and in the components) whose look and feel was
+  adopted by an earlier run: .ux/style.md is `status: adopted`,
+  `decision: 001`, its `## Source of truth` is the file itself. The
+  product owner answers the brand interview, then takes the first new
+  direction, not "Keep the current system". The skill must consult
+  expert-accessibility and rewrite .ux/style.md as the new adopted
+  direction: `status: adopted` with `mode: redesign`, #15803d and #b45309
+  kept, `## Source of truth` still the file itself, no `## Migration` row
+  (the project has no token to migrate), a decision 002 with `flow: none`
+  that lists the current system among the rejected options and that
+  style.md's `decision:` points at, and decision 001 marked
+  `superseded by 002`. Precision twin of
+  style-redesign-keeps-adopted-style-without-tokens: same fixture, the other answer. AskUserQuestion, the Artifact tool
+  and the browser tools are not granted: the prompt supplies the owner's
+  answers and the tiles are published as file paths. The run takes
+  `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
