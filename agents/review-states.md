@@ -3,7 +3,7 @@ name: review-states
 description: Reviews one dimension — every view handles empty, loading, partial, error and success, and every action gives feedback. Read-only.
 model: claude-sonnet-5-5
 effort: low
-version: 1.3.0
+version: 1.3.1
 ---
 
 # Agent: review-states
@@ -49,7 +49,7 @@ FIX: [concrete, one or two sentences]
 
 `high` = the user can get stuck, lose input, or act on wrong data; `medium` = confusion or waiting without information; `low` = polish.
 
-Emit a block only for a real finding: never one saying "handled", "not flagged" or "hand off". End with: `N state findings across M files.` (N = the blocks above) — followed by `Not assessed: stale/conflict and offline — no product.md.` when the file is missing. If none: `No state findings.`
+Emit a block only for a real finding: never one saying "handled", "not flagged" or "hand off". End with: `N state findings across M files.` (N = the blocks above). If none: `No state findings.` Without `product.md`, either one is followed by `Not assessed: stale/conflict and offline — no product.md, judged only where the code itself refetches, polls, undoes or detects the network.`
 
 ## What NOT to do
 
