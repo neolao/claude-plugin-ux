@@ -2,7 +2,7 @@
 name: style
 description: Define the look and feel once — document the existing design system, or propose 2–3 previewed visual directions — written to .ux/style.md.
 argument-hint: "[--redesign] [optional: brand hints — reference products, adjectives, imposed colors]"
-version: 1.2.1
+version: 1.2.2
 model: claude-sonnet-5-5
 ---
 
@@ -32,7 +32,7 @@ An adopted `.ux/style.md` counts as a design system while the project still has 
 
 Gather the facts: brand colors and logos in the assets, typefaces loaded, a marketing site or style guide, the tokens from Step 1, `product.md` Constraints, the hints. **Invoke `ux:clarify`** (Skill tool, `skill: "ux:clarify"`) with `kind=brand`, `topic="visual direction of <product>"`, `context=` those facts and the mode. Its `## Shared understanding` block is the only basis for the directions.
 
-In **document** mode, skip — unless the existing system has no stated intent anywhere, then clarify only the intent branch (adjectives, anti-references).
+In **document** mode, skip — unless the existing system has no stated intent anywhere: then make the same invocation, its `context` opening with `Mode: document`, which limits `ux:clarify` to the intent (references and anti-references, three adjectives); its block fills `## Intent` in Step 8.
 
 ## Step 4 — Consult the experts — propose / redesign
 
