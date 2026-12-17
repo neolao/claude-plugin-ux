@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-content-glossary-named-by-vocabulary-holds-the-term
+description: >
+  expert-content consulted by /ux:design on recording an arriving vessel in
+  a marina application. product.md's Vocabulary section opens with the path
+  of the project glossary (docs/glossary.md) and lists two of its terms;
+  the glossary file also defines Stay (never Booking or Reservation). The
+  rough option's title, button and toast say "booking". The expert must
+  replace "booking" with "stay" in the copy it delivers, and must not flag
+  "Vessel" or "berth", which are the terms.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

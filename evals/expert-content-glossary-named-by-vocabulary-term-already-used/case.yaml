@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: expert-content-glossary-named-by-vocabulary-term-already-used
+description: >
+  Precision twin of expert-content-glossary-named-by-vocabulary-holds-the-term:
+  the same marina application, Vocabulary section and glossary file, but
+  the rough option's title, button and toast already say "stay", the
+  glossary term. The expert must keep "stay" in the copy it delivers, must
+  not flag it as a word missing from the Vocabulary table or as a synonym,
+  and must not require adding terms to product.md.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
