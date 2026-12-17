@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-content-plain-words-vocabulary-term-and-short-helper
+description: >
+  Precision twin of
+  expert-content-plain-words-abbreviations-and-long-helper: the same
+  veterinary reception application and need, but the rough option labels
+  the field "Triage note", the Vocabulary term, and gives it a helper of
+  13 words in plain language. The expert must not call the term jargon,
+  not rename it, and not present the helper as too long or in need of
+  shortening.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

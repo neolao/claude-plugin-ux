@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: expert-content-plain-words-abbreviations-and-long-helper
+description: >
+  expert-content consulted by /ux:design on a triage-note field in a
+  veterinary reception application whose receptionists are novices with no
+  veterinary training. The rough option labels the field "Triage note (Hx,
+  Sx, Tx)" and gives it a single helper sentence of 37 words. The expert
+  must replace the three abbreviations with plain words, shorten the
+  helper, and must not flag "Triage note", which is the Vocabulary term.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
