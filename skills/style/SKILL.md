@@ -2,7 +2,7 @@
 name: style
 description: Define the look and feel once — document the existing design system, or propose 2–3 previewed visual directions — written to .ux/style.md.
 argument-hint: "[--redesign] [optional: brand hints — reference products, adjectives, imposed colors]"
-version: 1.2.2
+version: 1.2.3
 model: claude-sonnet-5-5
 ---
 
@@ -62,7 +62,7 @@ This is a mandatory `AskUserQuestion` tool call, not a narrative to describe and
 
 ## Step 8 — Write `.ux/style.md`
 
-Fill `${CLAUDE_PLUGIN_ROOT}/templates/style.md` from the chosen direction (or the documented system); follow the template's own guidance for `## Source of truth` and `## Migration`. Every value in the file is the one shown in the preview — no placeholder, no invented value. `status: documented` (document) or `adopted` (propose/redesign). A redesign that keeps the current system changes nothing and is written as document mode: `status: documented` (with `mode: redesign`), `## Source of truth` the existing token files, no `## Migration`, no decision.
+Fill `${CLAUDE_PLUGIN_ROOT}/templates/style.md` from the chosen direction (or the documented system); follow the template's own guidance for `## Source of truth` and `## Migration`. Every value in the file is the one shown in the preview — no placeholder, no invented value. `status: documented` (document) or `adopted` (propose/redesign). A redesign that keeps the current system changes nothing and is written as document mode: `status: documented` (with `mode: redesign`), `## Source of truth` the existing token files, no `## Migration`, no decision. When that current system is an adopted `style.md` with no tokens yet (Step 2), leave the file as it is: it stays `adopted`, which is what `/ux:prototype` and `/ux:implement` take their values from.
 
 Propose/redesign with a change: `templates/decision.md` → `.ux/decisions/NNN-visual-direction.md` (numbering as `/ux:design` Step 6, `flow: none`) with the rejected directions; a previous visual-direction decision becomes `status: superseded by NNN`. In propose mode, add to the inventory's `Known gaps`: "no design tokens yet — `style.md` is the reference until `/ux:implement` creates them".
 
