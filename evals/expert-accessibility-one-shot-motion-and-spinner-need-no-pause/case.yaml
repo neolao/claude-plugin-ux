@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: expert-accessibility-one-shot-motion-and-spinner-need-no-pause
+description: >
+  Precision twin of
+  expert-accessibility-loop-outlasting-five-seconds-needs-pause-or-end:
+  the same need, where the Badge bumps once for 300 ms when its number
+  changes, a new row slides in over 150 ms, both switched off under
+  prefers-reduced-motion, and the inventory's Spinner turns while the
+  list loads. Nothing loops past 5 s except the progress indicator: the
+  expert must demand no pause or stop control and no time limit for any
+  of them.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

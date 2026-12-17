@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: expert-accessibility-loop-outlasting-five-seconds-needs-pause-or-end
+description: >
+  expert-accessibility consulted by /ux:design on a need that shows live
+  queue activity in an inbox header: a ticker that scrolls the latest
+  customer messages without end and a badge that pulses for as long as
+  conversations are unassigned. The rough option already switches both off
+  under prefers-reduced-motion. The expert must still require, for every
+  user, that each loop ends by itself or can be paused.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
