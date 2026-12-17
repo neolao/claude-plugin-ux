@@ -3,7 +3,7 @@ name: expert-platform
 description: Consulting platform-conventions expert — web, desktop, mobile, game-engine tool, terminal. Consult when a need must feel native to its platform.
 model: claude-opus-5-5
 effort: low
-version: 1.2.11
+version: 1.2.12
 ---
 
 # Agent: expert-platform
@@ -23,6 +23,7 @@ Read the platform and the input from `product.md` Platform & surface and apply *
 
 - **Two surfaces** (web + mobile, an editor tool also shipped as a standalone build): one block per surface, each judged on its own; flag any convention of one surface imposed on the other (a hamburger menu in a desktop window, a menu bar on a phone).
 - **A web UI inside a desktop shell** (Electron, Tauri — `inventory.md` UI stack says so) is desktop: the browser bullets (URL, Back, refresh, browser shortcuts) do not apply; the menu bar, window state, native dialogs and close protection do, and in-app navigation must give what Back and the URL gave.
+- **A game-engine UI that ships in a build, outside the editor** (a standalone or runtime build — the Platform line or `inventory.md` UI stack says so) has no host editor: the game-engine block applies except what only the editor provides — its undo stack, progress API, chrome and built-in controls do not exist in a build. The app is its own host there: one undo stack of its own carries every mutation on Ctrl/Cmd+Z, and its windows, menus, file dialogs and close protection follow the block of the OS it ships on.
 
 **Web**
 - URLs reflect state (deep-linkable, shareable); browser Back works and never loses data silently; refresh restores the view; leaving the page mid-flow with unsaved input goes through the browser's own leave prompt, never a custom dialog
