@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-states-spec-real-row-without-code-is-reported
+description: >
+  review-states in audit mode on a workspace list whose screen spec is
+  handed over with the other .ux/ files. The component renders the list
+  with no branch for zero rows; the spec's States table keeps Empty as a
+  real row and product.md says an account can have no workspace. The agent
+  must report the missing empty state and must not report a state the
+  component handles. Twin of
+  review-states-spec-na-row-is-not-a-missing-state, same code.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
