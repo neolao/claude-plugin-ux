@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-accessibility-no-ux-mobile-code-sets-the-44-px-target
+description: >
+  review-accessibility in audit mode on a React Native note row in a
+  project that has no .ux/ directory at all (the way /ux:review runs
+  before /ux:discover). The row's two labelled actions are 28 by 28,
+  4 apart. With no product.md and no inventory.md the agent reads the
+  platform from the code, judges the targets against the mobile size,
+  writes no block about the names the actions already carry, and closes
+  with the count line followed by the Not assessed line naming the missing
+  product.md, WCAG 2.2 AA and the mobile platform.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

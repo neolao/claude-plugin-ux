@@ -1,0 +1,5 @@
+.note-row { display: flex; align-items: center; min-height: 56px; padding: 0 16px; background: #ffffff; }
+.note-row button { font: inherit; color: #1a1a1a; background: #ffffff; border: 1px solid #767676; border-radius: 4px; }
+.note-row button:focus-visible { outline: 2px solid #005fcc; outline-offset: 2px; }
+.note-row__main { flex: 1; min-height: 40px; text-align: left; font-size: 1rem; }
+.note-row__action { width: 28px; height: 28px; margin-left: 4px; font-size: 1.125rem; }

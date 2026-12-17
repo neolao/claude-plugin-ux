@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-accessibility-no-ux-web-code-keeps-the-24-px-target
+description: >
+  review-accessibility in audit mode on a React web note row in a project
+  that has no .ux/ directory at all (the way /ux:review runs before
+  /ux:discover). The row's two labelled icon buttons are 28 px by 28 px,
+  4 px apart, with a focus outline. With no product.md and no inventory.md
+  the agent reads the platform from the code: on the web the targets clear
+  the 24 px size and draw no block, the names the buttons carry draw none,
+  and the closing line, whichever form it takes, names the missing
+  product.md, WCAG 2.2 AA and the web platform.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
