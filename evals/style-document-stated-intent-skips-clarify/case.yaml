@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: style-document-stated-intent-skips-clarify
+description: >
+  /ux:style with no argument on Cuecard, an Electron app whose tokens live
+  in src/renderer/styles/tokens.css: a design system exists and there is
+  no --redesign, so the mode is document. The README has a "Design
+  principles" section stating what the interface should feel like (quiet,
+  dense, immediate) and what it must not look like (a consumer app,
+  gradients, illustrations). The intent is stated, so the skill must not
+  invoke ux:clarify; it consults no expert, writes the style-current.html
+  tile, and writes .ux/style.md as `status: documented` /
+  `mode: document` with an Intent carrying the README's adjectives.
+  Precision twin of style-document-no-stated-intent-clarifies-the-intent:
+  same project, the intent written down. AskUserQuestion, the Artifact
+  tool and the browser tools are not granted and the prompt supplies no
+  answer. The run takes `--allow-tools Write Edit`; the workspace is not a
+  git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
