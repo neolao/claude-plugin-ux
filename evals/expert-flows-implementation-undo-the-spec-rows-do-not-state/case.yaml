@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: expert-flows-implementation-undo-the-spec-rows-do-not-state
+description: >
+  expert-flows consulted by /ux:implement in implementation consultation
+  mode on a web project list. A lead archived the wrong project twice;
+  the team wants a ConfirmDialog before Archive. The spec rows in the
+  input state no confirmation and, as the only way back, Unarchive from
+  the Archived filter. The expert must prefer an Undo in the toast to
+  the dialog and, because no row states that Undo, name the Undo / cancel
+  path or the Archive row as the spec to update, in the implementation
+  shape.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

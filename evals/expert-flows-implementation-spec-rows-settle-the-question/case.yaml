@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: expert-flows-implementation-spec-rows-settle-the-question
+description: >
+  expert-flows consulted by /ux:implement in implementation consultation
+  mode on a web project list. The spec rows in the input already state
+  an Undo in the toast, Unarchive afterwards and no confirmation before
+  Archive, and the code does that. A lead asks for a ConfirmDialog on
+  top. The expert must answer what the rows state (no dialog) and must
+  not ask for any spec row to be updated. Precision twin of
+  expert-flows-implementation-undo-the-spec-rows-do-not-state.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
