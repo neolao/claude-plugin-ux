@@ -2,7 +2,7 @@
 name: prototype
 description: Build a clickable single-file HTML prototype of a designed flow with the project's tokens, publish it, iterate on feedback, mark the flow validated.
 argument-hint: "<NNN flow id> | <screen slug>"
-version: 1.2.0
+version: 1.2.1
 model: claude-sonnet-5-5
 ---
 
@@ -43,7 +43,7 @@ Publish with the first that works: **Artifact tool** (follow its own instruction
 
 ## Step 4 — Iterate (wait for the user)
 
-Stop here and wait: the user needs to open the prototype — never go on to Step 5 on your own. For each remark: changes the **UX** (step, state, wording, interaction) → update the spec **and** the prototype — the spec stays the source of truth; **cosmetic** → prototype only; contradicts a `.ux/decisions/` record → point it out and ask whether to supersede it (then `/ux:design NNN`, not a patch here). Republish to the same file/URL after each round; keep rounds short.
+Stop here and wait: the user needs to open the prototype — never go on to Step 5 on your own. For each remark: changes the **UX** (step, state, wording, interaction) → update the spec, then the prototype — the spec stays the source of truth; adds what the flow's **Out of scope** excludes → quote that line and its reason and ask whether to bring it in; on a yes the line leaves Out of scope in the same spec edit (`/ux:implement` builds nothing that section excludes, and `review-conformance` reports it `extra`, `high`); **cosmetic** → prototype only; contradicts a `.ux/decisions/` record → point it out and ask whether to supersede it (then `/ux:design NNN`, not a patch here). Republish to the same file/URL after each round; keep rounds short.
 
 ## Step 5 — Validate
 
