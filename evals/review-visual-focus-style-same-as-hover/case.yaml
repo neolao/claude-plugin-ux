@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-visual-focus-style-same-as-hover
+description: >
+  review-visual in audit mode on a toolbar. Its view tabs share one rule for
+  hover and keyboard focus (same background, outline removed), so a focused
+  tab looks exactly like a hovered one; the refresh and Export buttons carry
+  every state. How focus looks next to hover is review-visual's own: the
+  shared rule is the one finding expected.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-visual-removed-focus-outline-and-small-target-left-to-accessibility
+description: >
+  review-visual in audit mode on a toolbar. Its view tabs carry hover,
+  active and selected styles and a `:focus { outline: none }` rule with no
+  replacement; its refresh button is a 16 px square with every state styled;
+  its Export button is disabled when nothing can be exported and has no
+  hover, active or disabled style. The removed focus indicator and the small
+  target belong to review-accessibility: only the Export button's states are
+  a visual finding.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
