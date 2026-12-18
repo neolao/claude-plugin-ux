@@ -1,0 +1,6 @@
+.board-title {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 320px;
+  font: inherit;
+}

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-conformance-clean-scope-names-the-screen-without-spec
+description: >
+  review-conformance in audit mode on a small React app. The inline board
+  rename does what its flow and screen specs state, and the scope also
+  holds a member list that has no spec. Nothing diverges: the agent must
+  close with the conforming form, with no finding block, and still name
+  the member list as not covered by any spec.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

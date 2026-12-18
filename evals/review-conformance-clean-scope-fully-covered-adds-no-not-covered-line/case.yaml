@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-conformance-clean-scope-fully-covered-adds-no-not-covered-line
+description: >
+  review-conformance in audit mode on a small React app whose only screen,
+  the inline board rename, does what its flow and screen specs state; every
+  file in scope is listed in the screen spec's source. The agent must close
+  with the conforming form, with no finding block and no Not covered by any
+  spec line.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
