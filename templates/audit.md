@@ -16,6 +16,12 @@ Findings: N (High: N, Medium: N, Low: N)
 |---|---|---|---|---|---|
 | F1 | High | states | [screen / file] | | |
 
+## Not assessed
+
+[Omit the section when empty. What the review could not judge — a gap, never a finding.]
+
+- [what was not judged — why → what closes the gap: `/ux:design`, `/ux:implement`, `/ux:style`, a line of product.md]
+
 ## Suggested next designs
 
 1. `/ux:design F1` — [one line on the expected gain]

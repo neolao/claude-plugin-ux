@@ -2,7 +2,7 @@
 name: audit
 description: Heuristic UX audit of the existing interface — captures, Nielsen pass, review agents — written as prioritized findings to .ux/audit/.
 argument-hint: "[optional: path, screen name, or area to audit — defaults to the whole UI]"
-version: 1.2.1
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -41,7 +41,7 @@ Record each finding as: screen, axis and criterion, evidence (capture or `file:l
 
 ## Step 6 — Merge and prioritize
 
-Merge the heuristic findings with the review findings (same defect from several angles → one finding, best evidence kept). A screen no `.ux/screens/` spec covers is not a finding — there is nothing to conform to; when `review-conformance` names such screens, carry them to the report's Summary as what `/ux:design` has not specified yet. Map review priorities to impact rows — High → blocks/corrupts, Medium → slows/confuses, Low → cosmetic — then cross **impact** and **reach**:
+Merge the heuristic findings with the review findings (same defect from several angles → one finding, best evidence kept). What the review lists under Not assessed is a gap, never a finding and never dropped: carry each line to the report's Not assessed section with what closes it — a screen no spec covers or a spec no flow reaches any more (`/ux:design`), a spec not implemented yet (`/ux:implement`), no scale or a Known gap that leaves no reference (`/ux:style`, `/ux:design`), a level or platform an agent had to assume (the line of `product.md` to fill). An axis whose agent returned nothing goes there too and leaves `Agents run`: its absence of findings is not a clean result. Map review priorities to impact rows — High → blocks/corrupts, Medium → slows/confuses, Low → cosmetic — then cross **impact** and **reach**:
 
 | | Reach: daily / every user | Reach: weekly / some roles | Reach: rare / one role |
 |---|---|---|---|
@@ -65,6 +65,7 @@ If the project is a git repository: stage `.ux/audit/`, `.ux/captures/audit-*/`,
 ## UX audit — YYYY-MM-DD
 Scope: … · Captures: N screens (or none — reason)
 Findings: N (High: N, Medium: N, Low: N)
+Not assessed: N gaps — the first two named   (omitted when none)
 
 ### Top findings
 F1 [High] where — issue → recommendation
