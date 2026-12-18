@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: audit-game-engine-editor-tool-reports-the-missing-editor-undo
+description: >
+  /ux:audit on Propkit, a Unity editor window (product.md Platform line:
+  the tool only runs inside the editor). Moving a prop records the
+  transform with the editor's Undo and deleting goes through
+  Undo.DestroyObjectImmediate; duplicating instantiates the copies with no
+  registration, so the editor's Ctrl/Cmd+Z does not remove them. The
+  counterpart of the standalone-build case: inside the editor the host undo
+  stack is the convention, and the heuristic pass must report the mutation
+  that skips it and send it to the editor's Undo, not to an undo stack of
+  the tool's own. The skill writes .ux/audit/, so the run takes
+  `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

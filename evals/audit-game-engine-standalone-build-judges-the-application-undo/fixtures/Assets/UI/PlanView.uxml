@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Theme.uss" />
+    <ui:VisualElement name="toolbar" style="flex-direction: row;" />
+    <ui:VisualElement style="flex-direction: row; flex-grow: 1;">
+        <ui:VisualElement name="viewport" focusable="true" style="flex-grow: 1;" />
+        <ui:VisualElement name="properties" />
+    </ui:VisualElement>
+</ui:UXML>

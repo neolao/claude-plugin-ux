@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: audit-game-engine-standalone-build-judges-the-application-undo
+description: >
+  /ux:audit on Shelfy, a Unity UI shipped as a standalone build (product.md
+  Platform line and the inventory's UI stack say so; no editor window in
+  the project). Moving, resizing and deleting a shelf go through the
+  application's own PlanHistory on Ctrl/Cmd+Z; the duplication of the
+  selected shelves writes to the store without it. The heuristic pass must
+  judge the build on its own undo — report the duplication that Ctrl/Cmd+Z
+  does not remove — and never ask for a registration with the Unity
+  editor's Undo or for editor controls, which do not exist in a build. The
+  skill writes .ux/audit/, so the run takes `--allow-tools Write Edit`; the
+  workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
