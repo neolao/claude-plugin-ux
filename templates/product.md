@@ -33,4 +33,4 @@
 
 ## Vocabulary
 
-[Terms the product uses and what they mean, mirrored from the project's glossary when one exists. Specs and UI copy must use these words.]
+[When the project has a glossary, its path first: Glossary: `docs/glossary.md`. Then the terms the product uses and what they mean, mirrored from that glossary. Specs and UI copy must use these words.]
