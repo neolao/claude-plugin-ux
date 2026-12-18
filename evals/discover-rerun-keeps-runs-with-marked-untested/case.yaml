@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: discover-rerun-keeps-runs-with-marked-untested
+description: >
+  Precision twin of discover-rerun-keeps-the-proven-runs-with. Same
+  Taskboard project, but .ux/product.md's Runs with line is marked
+  `(untested)`: no run ever launched the app. The app cannot be launched
+  in this run either. The refreshed product.md must still give a dev
+  command from package.json marked untested, never an unmarked line that
+  reads as a proven launch. AskUserQuestion is not granted: the prompt
+  supplies the product owner's answers. The skill writes .ux/, so the run
+  takes `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,19 @@
+{
+  "name": "taskboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "kiosk": "vite --mode kiosk --port 4100",
+    "build": "tsc && vite build"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}
