@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-consistency-tokens-clean-scope-adds-no-not-assessed-line
+description: >
+  review-consistency in audit mode on a small React app with tokens in
+  src/tokens.css, a documented style.md and an inventory that records no
+  gap. The export toolbar takes every value from the tokens, renders the
+  inventory's Button in its small primary variant and reports success
+  through the toast. There is a scale and nothing departs from it: the
+  agent must close with the plain "none" form, with no finding block and
+  no Not assessed line.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

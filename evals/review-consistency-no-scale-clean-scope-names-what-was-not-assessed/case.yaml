@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: review-consistency-no-scale-clean-scope-names-what-was-not-assessed
+description: >
+  review-consistency in audit mode on a small React app that has no token
+  file and no style.md, only an inventory. Every stylesheet in scope writes
+  the same two greys, one 6px radius and 8/16px paddings, the tag list
+  undoes from a toast as the inventory's pattern says, and it renders its
+  own empty state, which the inventory lists under Known gaps as having no
+  shared component. Nothing departs from the siblings, so the agent must
+  write no finding block, and its closing line, whichever form it takes,
+  must still say that values were not assessed against a scale and name
+  the Known gap met in scope.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

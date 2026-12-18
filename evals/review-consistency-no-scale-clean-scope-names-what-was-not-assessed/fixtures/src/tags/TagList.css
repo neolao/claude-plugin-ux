@@ -1,0 +1,33 @@
+.tag-list {
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #333333;
+}
+
+.tag-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.tag-remove {
+  padding: 8px 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #333333;
+}
+
+.tag-remove:hover {
+  background: #f0f0f0;
+}
+
+.tag-list-empty {
+  margin: 0;
+  padding: 16px;
+  color: #333333;
+}

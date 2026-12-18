@@ -1,0 +1,27 @@
+.note-list {
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #333333;
+}
+
+.note-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.note-delete {
+  padding: 8px 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #333333;
+}
+
+.note-delete:hover {
+  background: #f0f0f0;
+}
