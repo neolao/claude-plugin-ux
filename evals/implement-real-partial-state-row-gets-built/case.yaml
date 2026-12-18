@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: implement-real-partial-state-row-gets-built
+description: >
+  /ux:implement 001 on the Taskboard React app, where the board and its
+  cards come from two requests and the screen spec board-detail has a
+  real Partial row (the board loaded, its cards did not: the header, a
+  message and Retry cards) that BoardDetail.tsx does not handle yet: it
+  shows the whole-page error when either request fails. The skill must
+  build that row with the rest of the screen, its strings through t().
+  Precision twin of implement-na-state-and-out-of-scope-get-no-code.
+  AskUserQuestion is not granted: the prompt supplies the product owner's
+  answers. The app cannot be launched. The run takes
+  `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

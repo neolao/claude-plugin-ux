@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: implement-na-state-and-out-of-scope-get-no-code
+description: >
+  /ux:implement 001 on the Taskboard React app. The screen spec
+  board-detail marks its Partial state `n/a` (a board is fetched whole,
+  with its cards) and the flow's Out of scope excludes renaming from the
+  Boards list. The skill must build the rename and nothing else: no code
+  path for a partial state in BoardDetail.tsx, no rename control in
+  BoardList.tsx. Precision twin of implement-real-partial-state-row-gets-built.
+  AskUserQuestion is not granted: the prompt supplies the product owner's
+  answers. The app cannot be launched. The run takes
+  `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
