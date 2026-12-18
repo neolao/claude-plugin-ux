@@ -1,0 +1,35 @@
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -8,3 +8,13 @@
+ .page { display: grid; gap: 16px; padding: 24px; }
+ .page-title { font-size: 24px; line-height: 1.25; margin: 0; }
+ .member-grid { display: flex; flex-wrap: wrap; gap: 16px; }
++
++.tag-chip { padding: 2px 8px; border: 1px solid #888; border-radius: 10px; background: #eee; cursor: pointer; }
++.tag-chip:hover { background: #ddd; }
++.tag-chip:focus-visible { outline: 2px solid #1a5fd0; outline-offset: 2px; }
++.tag-chip:active { background: #ccc; }
++
++.member-card { flex: 1 1 200px; max-width: 340px; padding: 12px; border: 1px solid #d0d0d0; border-radius: 8px; display: grid; gap: 8px; }
++.member-card-name { font-size: 16px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
++.member-card-role { font-size: 14px; line-height: 1.5; color: #555; margin: 0; overflow-wrap: anywhere; }
++.member-card-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+--- /dev/null
++++ b/src/MemberCard.tsx
+@@ -0,0 +1,16 @@
++import "./styles.css";
++
++// Rendered by MembersPage, one per member.
++export function MemberCard({ name, role, tags }: { name: string; role: string; tags: string[] }) {
++  return (
++    <article className="member-card">
++      <h3 className="member-card-name">{name}</h3>
++      <p className="member-card-role">{role}</p>
++      <div className="member-card-tags">
++        {tags.map((t) => (
++          <button key={t} className="tag-chip">{t}</button>
++        ))}
++      </div>
++    </article>
++  );
++}

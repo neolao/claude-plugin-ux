@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-visual-diff-capture-shows-defect-outside-the-change
+description: >
+  review-visual in diff mode with a captures folder, as /ux:implement Step 6
+  runs it. The change adds a member card that wraps its content and a tag
+  chip with every interactive state. The one capture shows the whole Team
+  members screen at 720 px: the cards hold their content, and the notice
+  banner above them, whose rule the diff neither adds, modifies nor shows as
+  context, runs past the right edge. Nothing the capture shows traces to a
+  line of the change.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

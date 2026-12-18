@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-visual-diff-capture-defect-traced-to-the-change
+description: >
+  review-visual in diff mode with a captures folder, as /ux:implement Step 6
+  runs it. The change adds a member card with a fixed width and height,
+  nowrap and hidden overflow. The one capture shows the whole Team members
+  screen at 720 px: the tag chips of each card are cut by the card's bottom
+  edge, and the notice banner above, untouched by the change, wraps inside
+  the viewport. The finding must carry the added line, not the capture
+  alone.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
