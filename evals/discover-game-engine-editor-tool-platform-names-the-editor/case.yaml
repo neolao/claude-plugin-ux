@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: discover-game-engine-editor-tool-platform-names-the-editor
+description: >
+  Precision twin of discover-game-engine-ui-shipped-in-a-player-build.
+  /ux:discover on a Unity project (Propkit) whose only UI is an
+  EditorWindow under Assets/Editor/, opened from Window > Propkit; the one
+  runtime class is a marker component with no UI, and nothing is built
+  for players. product.md's Platform line must say the tool runs in the
+  Unity editor and must not call it a standalone or player build; the
+  inventory's Screens row gives the menu path as Entry point. The app
+  cannot be launched and AskUserQuestion is not granted: the prompt
+  supplies the product owner's answers. The skill writes .ux/, so the run
+  takes `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

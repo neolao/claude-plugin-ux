@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: discover-game-engine-ui-shipped-in-a-player-build
+description: >
+  /ux:discover on a Unity project (Shelfy) whose only UI is a UI Toolkit
+  view carried by a MonoBehaviour with a UIDocument, in the scene listed
+  in the build settings; the project has no Editor folder and no editor
+  class, and the README says each release is built for Windows and macOS
+  and installed in the stores. product.md's Platform line must keep the
+  game-engine platform and say the UI ships in a standalone (player)
+  build, not that it is an editor tool; Runs with must not be a guessed
+  command. The app cannot be launched and AskUserQuestion is not granted:
+  the prompt supplies the product owner's answers. The skill writes .ux/,
+  so the run takes `--allow-tools Write Edit`; the workspace is not a git
+  repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

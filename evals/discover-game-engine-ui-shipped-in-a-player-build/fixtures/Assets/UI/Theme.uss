@@ -1,0 +1,47 @@
+:root {
+    --color-surface: #23272e;
+    --color-surface-raised: #2c313a;
+    --color-text: #f2f4f7;
+    --color-accent: #5b9dff;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --radius: 4px;
+}
+
+.toolbar-button {
+    padding: var(--space-1) var(--space-3);
+    margin-right: var(--space-1);
+    border-radius: var(--radius);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+}
+
+.toolbar-button:hover {
+    border-color: var(--color-accent);
+}
+
+.toolbar-button:focus {
+    border-color: var(--color-accent);
+    border-width: 2px;
+}
+
+.toolbar-button:disabled {
+    opacity: 0.5;
+}
+
+.properties-panel {
+    width: 280px;
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.properties-panel__title {
+    margin-bottom: var(--space-2);
+    -unity-font-style: bold;
+}
+
+.number-field {
+    margin-bottom: var(--space-2);
+}
