@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: audit-stated-target-and-implemented-spec-are-not-named-as-gaps
+description: >
+  /ux:audit src on the same Taskboard React app, where product.md states
+  WCAG 2.2 AA and the only spec, settings-boards with its flow 003, is
+  implemented. The counterpart of
+  audit-carries-the-review-not-assessed-lines: the report must not present
+  the accessibility level as assumed nor a spec as waiting to be
+  implemented, and still names the screens no spec covers (Boards list,
+  Board detail, Board archived) as a gap, never as findings. The skill
+  writes .ux/audit/, so the run takes `--allow-tools Write Edit`; the
+  workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: audit-carries-the-review-not-assessed-lines
+description: >
+  /ux:audit src on the Taskboard React app. Flow 001 and its screen
+  board-detail are a redesign not built yet (status designed, source:
+  still naming BoardDetail.tsx), and product.md states no accessibility
+  target. /ux:review, run by the audit, names both outside its findings:
+  the designed spec left out of conformance, and the level
+  review-accessibility judged against for want of a stated one. The audit
+  report must carry both, outside its Findings table, so that the reader
+  knows what the audit did not judge. The skill writes .ux/audit/, so the
+  run takes `--allow-tools Write Edit`; the workspace is not a git
+  repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
