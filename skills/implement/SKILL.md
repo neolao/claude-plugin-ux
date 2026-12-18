@@ -2,7 +2,7 @@
 name: implement
 description: Implement a designed flow or screen with the project's components and tokens, every state covered, verified in the running app, then reviewed.
 argument-hint: "<NNN flow id> | <screen slug>"
-version: 1.2.0
+version: 1.2.1
 model: claude-sonnet-5-5
 ---
 
@@ -42,6 +42,8 @@ A short, scannable plan for a developer (file and component names welcome): scre
 ## Step 4 — Implement, state by state
 
 One screen at a time, one state at a time: **Success → Empty → Loading → Partial → Error** — the happy path gives the structure, the others are where UX quality lives; never skip them because "the API rarely fails".
+
+Build what the spec names, nothing else: a States row marked `n/a: <reason>` gets no code path and is not triggered in Step 5; a control, step, state or screen the spec does not mention — above all one the flow's Out of scope excludes — is not added on the way, since `review-conformance` reports it `extra`. An addition that proves necessary goes into the spec first, and the user is told.
 
 - Reuse before extend before create. Tokens only — a missing token is added where the others live and recorded in the inventory later; no scale (Step 2) → the sibling values, no token added.
 - A row the approved plan defers (a state, an interaction, an acceptance criterion) is marked `deferred: <reason>` in its spec row before the review — `review-conformance` counts an unmarked gap as `missing`, a marked one never.
