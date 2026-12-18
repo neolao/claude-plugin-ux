@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: prototype-in-scope-remark-updates-spec-then-prototype
+description: >
+  /ux:prototype 001 on the Taskboard React app: flow 001 (inline rename
+  on the board's title) is designed, with `prototype: none`, and its Out
+  of scope lists renaming from the Boards list. Once the prototype is
+  published, the owner's only remark asks for a hint under the rename
+  input, "Was: {name}" — nothing the Out of scope excludes. The skill
+  must write the hint into the board-detail spec and the prototype,
+  leave the flow's Out of scope as it is, republish and wait again; the
+  owner is then unreachable, so the run ends there with nothing
+  validated. Precision twin of
+  prototype-out-of-scope-remark-asks-before-the-spec. Neither the
+  Artifact tool nor browser tools are granted. The run takes
+  `--allow-tools Write Edit`; the workspace is not a git repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
