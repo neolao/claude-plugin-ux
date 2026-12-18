@@ -3,7 +3,7 @@ name: review-consistency
 description: Reviews one dimension — reuse of the project's tokens, components and patterns versus ad-hoc parallel styles. Read-only.
 model: claude-sonnet-5-5
 effort: low
-version: 1.1.2
+version: 1.1.3
 ---
 
 # Agent: review-consistency
@@ -48,7 +48,7 @@ FIX: [concrete]
 
 `high` = a parallel component/pattern that will fork the UI or break theming; `medium` = literal values or a local divergence; `low` = naming/structure.
 
-End with: `N consistency findings across M files.` If none: `No consistency findings.`
+End with: `N consistency findings across M files.` (N = the blocks above). If none: `No consistency findings.` Either one is followed by `Not assessed: values against a scale — no tokens, no adopted style.md, judged only against the sibling components in scope.` when there is no scale, and by one `Not assessed: <what the gap leaves unsettled> — Known gap, no reference to reuse.` per Known gap met in scope that removes a reference.
 
 ## What NOT to do
 
