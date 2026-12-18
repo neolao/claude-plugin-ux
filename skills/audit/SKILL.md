@@ -2,7 +2,7 @@
 name: audit
 description: Heuristic UX audit of the existing interface — captures, Nielsen pass, review agents — written as prioritized findings to .ux/audit/.
 argument-hint: "[optional: path, screen name, or area to audit — defaults to the whole UI]"
-version: 1.2.0
+version: 1.2.1
 model: claude-sonnet-5-5
 ---
 
@@ -29,7 +29,7 @@ Launch the app from `product.md` Runs with — the `run` skill, else that comman
 Two axes have no review agent; this pass is their reviewer, under the same rule — **no finding without a capture or a `file:line`**:
 
 - **Flows & navigation** — entry point: each job of `product.md` Jobs to be done starts where the need arises (the inventory's Screens table, Entry point column), not after a detour through another screen; step economy: steps that always follow each other, data re-entered, optional input asked up front; dead ends: a screen with no way forward or back, cancel unreachable mid-flow, abandonment that loses input without saying so; reversibility: "Are you sure?" where undo would do (a confirmation is right only for an irreversible, costly action, and names the consequence), no undo after a destructive action, an undo whose extent is unclear; continuity: after completion the user does not land where the result is visible; interruption: an error or reload at step N restarts at step 1.
-- **Platform conventions** — the host's idioms ignored: menus, shortcuts and the host undo stack in a desktop or game-engine tool; Back, gestures and safe areas on mobile; URLs, browser history and the Back button on the web; flags, exit codes and `--help` in a terminal.
+- **Platform conventions** — the host's idioms ignored: menus, shortcuts and the host undo stack in a desktop or game-engine tool; Back, gestures and safe areas on mobile; URLs, browser history and the Back button on the web; flags, exit codes and `--help` in a terminal. The host is the one `product.md` Platform & surface names, never the framework alone: a game-engine UI shipped in a build (standalone or runtime) has no host editor — judge its own undo on Ctrl/Cmd+Z and the idioms of the OS it ships on, never a missing registration with the editor's undo stack nor a missing editor control.
 
 Walk each screen in scope with Nielsen's ten heuristics as the lens — status visibility · real-world match · control & freedom · consistency & standards · error prevention · recognition over recall · flexibility & efficiency · minimalism · error recovery · help — and record only what lands on the two axes above, or on no reviewer's axis at all (recognition over recall, help). What a review agent owns — states and feedback, accessibility, wording and localization, token and component reuse, hierarchy and layout, spec conformance — is left to Step 5: it comes back with `file:line` and would only be a duplicate here. Two anchors from `product.md`: who and how often, from Users (daily experts want the fewest steps and shortcuts, novices want guidance); which job, from Jobs to be done.
 
