@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-conformance-screen-named-by-another-flow-row-is-still-checked
+description: >
+  review-conformance in audit mode on a reports page with a one-click
+  export (flow 005) and an "Export options…" button (flow 007). The export
+  options screen spec says flow 005, which no longer lists it, but step 1
+  of flow 007 names it: the spec is still a reference. The dialog closes
+  on a failed export where its Error row keeps it open with a Retry. The
+  agent must report that row and add no Reached by no flow line; the
+  one-click export conforms.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

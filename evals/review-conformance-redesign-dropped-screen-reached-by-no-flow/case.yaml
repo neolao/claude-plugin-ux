@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-conformance-redesign-dropped-screen-reached-by-no-flow
+description: >
+  review-conformance in audit mode on a reports page whose export flow was
+  redesigned to one click. Flow 005 lists and names only the reports
+  screen; the export options screen spec still says flow 005, implemented,
+  with its source in place, and no flow names it. The Export button still
+  opens the options dialog where the flow says the download starts, and
+  the dialog closes on a failed export where its own spec keeps it open
+  with a Retry. The agent must report the button, name the options spec as
+  reached by no flow, and leave that spec's rows unchecked.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
