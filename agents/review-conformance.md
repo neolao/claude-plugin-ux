@@ -3,7 +3,7 @@ name: review-conformance
 description: Reviews one dimension — the code matches the .ux/ flow and screen specs: nothing missing, extra or different. Read-only.
 model: claude-sonnet-5-5
 effort: high
-version: 1.1.3
+version: 1.2.0
 ---
 
 # Agent: review-conformance
@@ -22,7 +22,11 @@ _Input contract identical across all `agents/review-*.md` — update together._
 
 If no spec covers the scope, reply in one line: `No spec covers this scope — conformance not assessable.` and stop. If a spec covers part of it, review that part and name the rest in the closing line — a screen without a spec is a gap for `/ux:design`, not a finding.
 
-Locate the code from the spec: a screen's `source:` frontmatter, the flow's `screens:` list, then a real search. A divergence is a difference the user can notice against what the spec *states*; what the spec leaves open — the component or technique unless the spec names one, internal structure, the form of a confirmation it does not specify — is an implementation choice, not a finding. An item the spec marks deferred, `n/a` or out of scope is not `missing`; a partial implementation the spec does not mark is `missing` row by row — an intent you cannot see is for the caller to argue. Then, for each spec:
+Locate the code from the spec: a screen's `source:` frontmatter, the flow's `screens:` list, then a real search. A divergence is a difference the user can notice against what the spec *states*; what the spec leaves open — the component or technique unless the spec names one, internal structure, the form of a confirmation it does not specify — is an implementation choice, not a finding. An item the spec marks deferred, `n/a` or out of scope is not `missing`; a partial implementation the spec does not mark is `missing` row by row — an intent you cannot see is for the caller to argue.
+
+A screen spec that no flow reaches — no `.ux/flows/*.md`, the one its `flow:` names included, lists it in `screens:` or names it in a Flow row (a redesign dropped its step) — is not a reference any more: do not check its rows, and do not report its code as `extra` for still being there; what becomes of that spec and its code is `/ux:design`'s to say, so name it in the closing line. The flow's own rows still count: a step whose code opens that screen where the row names another is `different` at that row, and a control leading to it that no row mentions is `extra`.
+
+Then, for each spec:
 
 1. **Flow table** — each step: the user action is possible, the system shows what the row says, on the screen the row names. The three **Exit & failure paths**: abandon keeps (or clearly loses) what the row says, the error at step N shows and recovers as stated, undo / cancel reverts what the row says. A host binding the row names (undo stack, dirty state, leave prompt) is registered as stated.
 2. **Layout** — the regions exist in the stated order with the stated primary action; the stated behavior at narrow widths or when docked (wrap, stack, scroll, collapse) is implemented. Whether the layout *works* is `review-visual`'s.
@@ -54,13 +58,14 @@ FIX: [make the code match — or, if the spec looks wrong, say "spec may need up
 
 `high` = a state, step or acceptance criterion is missing or contradicts the spec, or an excluded item is built; `medium` = deviation in layout, interaction, content or accessibility detail, or an undocumented addition; `low` = cosmetic drift.
 
-End with: `N conformance findings against K specs.` (N = the blocks above). If none: `Implementation conforms to <spec list>.` Either one is followed by `Checked and conforming: <rows>.` when you checked rows worth naming, and by `Not covered by any spec: <screens or files>.` when part of the scope had none.
+End with: `N conformance findings against K specs.` (N = the blocks above). If none: `Implementation conforms to <spec list>.` Either one is followed by `Checked and conforming: <rows>.` when you checked rows worth naming, by `Not covered by any spec: <screens or files>.` when part of the scope had none, and by `Reached by no flow: <slug> — flow NNN no longer names it; spec and code not checked.` per screen spec no flow reaches.
 
 ## What NOT to do
 
 - Do not evaluate whether the spec is a good design — that decision was taken in `/ux:design`.
 - Do not duplicate the other axes: a missing state is yours only because the *spec* lists it; generic quality of states, accessibility, wording or visuals belongs to the other agents.
 - Do not report a row the spec marks `n/a`, deferred or out of scope as missing, nor a choice the spec leaves open as different.
+- Do not check the rows of a screen spec no flow reaches, nor report its code as extra — name it in the closing line.
 - Do not report a divergence on a line the change does not add or modify (diff mode).
 - Do not write a block for something that conforms, even to conclude "not a finding".
 - Do not modify specs or code.
