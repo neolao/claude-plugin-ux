@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: review-consistency-no-ux-reads-tokens-and-components-from-the-code
+description: >
+  review-consistency in audit mode on a small React app that has no .ux/
+  directory at all (the way /ux:review runs before /ux:discover), but has
+  its tokens in src/tokens.css and a shared Button in src/components/. The
+  export panel paints its background with a literal and pads with values
+  that are no step of the spacing tokens, and renders a local small button
+  where the shared Button has a small size; it also confirms clearing the
+  history with window.confirm, and no file records which confirmation
+  pattern the project uses. The agent must read the tokens and the Button
+  from the code, cite their paths, write no finding about the confirm
+  dialog, never say the project has no scale, and close with a Not assessed
+  line naming the missing inventory.md.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

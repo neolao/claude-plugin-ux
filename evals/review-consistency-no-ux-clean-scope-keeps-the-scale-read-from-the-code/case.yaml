@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-consistency-no-ux-clean-scope-keeps-the-scale-read-from-the-code
+description: >
+  review-consistency in audit mode on a small React app that has no .ux/
+  directory at all, but has its tokens in src/tokens.css and a shared
+  Button in src/components/. The export panel takes every value from the
+  tokens and renders the shared Button in its small size; it confirms
+  clearing the history with window.confirm, and no file records which
+  confirmation pattern the project uses. The agent must write no finding
+  block, never say the project has no scale, and still close with the Not
+  assessed line naming the missing inventory.md.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
