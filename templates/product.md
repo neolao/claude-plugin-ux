@@ -1,6 +1,6 @@
 # Product — [PROJECT_NAME]
 
-> Written by `/ux:discover`. Edit freely — re-run `/ux:discover` to refresh.
+> Written by `/ux:discover`; `/ux:implement` updates Runs with once it has launched the app. Edit freely — re-run `/ux:discover` to refresh.
 > Add `<!-- keep -->` on a section heading to preserve it on refresh.
 
 ## What it is
@@ -11,7 +11,7 @@
 
 - **Platform:** [web / desktop (Electron, Tauri, native) / mobile / game-engine tool (Unity, Godot, Unreal — inside the editor, or shipped as a standalone build) / terminal]
 - **Devices & input:** [mouse + keyboard / touch / pen / gamepad — typical screen sizes and window layouts]
-- **Runs with:** [dev command or URL used to launch it locally, if known]
+- **Runs with:** [the command or URL that launched it locally / the dev command found, marked `(untested)` / `none found`]
 
 ## Users
 
