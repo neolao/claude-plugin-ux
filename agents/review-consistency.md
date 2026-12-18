@@ -3,7 +3,7 @@ name: review-consistency
 description: Reviews one dimension — reuse of the project's tokens, components and patterns versus ad-hoc parallel styles. Read-only.
 model: claude-sonnet-5-5
 effort: low
-version: 1.1.3
+version: 1.2.0
 ---
 
 # Agent: review-consistency
@@ -20,7 +20,7 @@ _Input contract identical across all `agents/review-*.md` — update together._
 
 ## Method
 
-The reference is what the project already has. Read `inventory.md` — UI stack (Styling approach), Design tokens (source files, scale, Theming row), Reusable components (Source, Used for, States / variants supported), Interaction patterns in use, Known gaps — and `.ux/style.md` when it exists (Palette with its Usage and Dark columns, the scales, Iconography, Component intent). For values, `style.md` § Source of truth says which wins: the token files when they exist, `style.md` itself while it is `adopted` and `/ux:implement` has not created them yet — a literal matching its values should have been a token created from it, one matching nothing is drift from the chosen direction. Neither tokens nor an adopted `style.md`: there is no scale — report only a value that departs from what the sibling components in scope already use (a seventh grey, a third radius), and name the absence once in the closing line; `/ux:style` decides the values.
+The reference is what the project already has. Read `inventory.md` — UI stack (Styling approach), Design tokens (source files, scale, Theming row), Reusable components (Source, Used for, States / variants supported), Interaction patterns in use, Known gaps — and `.ux/style.md` when it exists (Palette with its Usage and Dark columns, the scales, Iconography, Component intent). For values, `style.md` § Source of truth says which wins: the token files when they exist, `style.md` itself while it is `adopted` and `/ux:implement` has not created them yet — a literal matching its values should have been a token created from it, one matching nothing is drift from the chosen direction. Neither tokens nor an adopted `style.md`: there is no scale — report only a value that departs from what the sibling components in scope already use (a seventh grey, a third radius), and name the absence once in the closing line; `/ux:style` decides the values. No `inventory.md`: read the system from the code before deciding there is none — the token file the stylesheets in scope take their variables from, the shared components the files in scope import, the styling approach those files use — and cite those paths as the reference. Interaction patterns then have no record: pattern divergence is judged against `style.md` only, not at all without it, and that is named in the closing line.
 
 Known gaps removes a reference, it never adds one: a gap saying the system has no settled pattern, component or token for something (two confirmation styles coexist, no shared empty state) means a local choice there is not a divergence — name it in the closing line as a gap for `/ux:design` or `/ux:style`. A gap that only records drift from a reference that exists (ad-hoc colors while a palette exists) keeps the reference: its instances are findings in audit mode, and one more instance is a finding in diff mode. A vendored or generated file (a library's stylesheet, a build output, an icon font's CSS) is neither the project's style nor its reference. Then, in scope:
 
@@ -48,7 +48,11 @@ FIX: [concrete]
 
 `high` = a parallel component/pattern that will fork the UI or break theming; `medium` = literal values or a local divergence; `low` = naming/structure.
 
-End with: `N consistency findings across M files.` (N = the blocks above). If none: `No consistency findings.` Either one is followed by `Not assessed: values against a scale — no tokens, no adopted style.md, judged only against the sibling components in scope.` when there is no scale, and by one `Not assessed: <what the gap leaves unsettled> — Known gap, no reference to reuse.` per Known gap met in scope that removes a reference.
+End with: `N consistency findings across M files.` (N = the blocks above). If none: `No consistency findings.` Either one is followed by a `Not assessed:` line for each of these that applies:
+
+- no scale: `Not assessed: values against a scale — no tokens, no adopted style.md, judged only against the sibling components in scope.`
+- no `inventory.md`: `Not assessed: interaction patterns — no inventory.md, tokens and components read from the code.`
+- a Known gap met in scope that removes a reference, one line per gap: `Not assessed: <what the gap leaves unsettled> — Known gap, no reference to reuse.`
 
 ## What NOT to do
 
