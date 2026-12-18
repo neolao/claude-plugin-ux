@@ -2,7 +2,7 @@
 name: discover
 description: Understand the application before designing — detect the UI stack, inventory screens, components and tokens, clarify users and goals, write .ux/product.md and .ux/inventory.md.
 argument-hint: "[optional: what the application is, in one sentence]"
-version: 1.1.1
+version: 1.2.0
 model: claude-sonnet-5-5
 ---
 
@@ -20,7 +20,7 @@ Detect the UI stack — a project may combine several:
 |---|---|---|
 | `package.json` with react / vue / svelte / angular / solid | Web SPA or SSR | `src/` components, `pages/`/`app/`/`routes/`, `*.css`/`tailwind.config.*`, `theme*` |
 | `package.json` with electron / tauri config | Desktop shell around a web UI | main vs renderer, native menus, window management |
-| `*.csproj` + `Assets/` + `ProjectSettings/` | Unity tool or game | `*.uxml`/`*.uss` (UI Toolkit), `*.prefab` with Canvas (uGUI), Editor windows, localization tables |
+| `*.csproj` + `Assets/` + `ProjectSettings/` | Unity tool or game | `*.uxml`/`*.uss` (UI Toolkit), `*.prefab` with Canvas (uGUI), localization tables; where the UI runs: editor windows and inspectors (`Editor/` folders, `EditorWindow`, `MenuItem`) or the player (`UIDocument` or Canvas in a scene, no editor class) |
 | `project.godot` | Godot | `*.tscn` Control nodes, `*.tres` themes |
 | `*.xcodeproj` / `Package.swift` with SwiftUI/UIKit | iOS / macOS | views, asset catalogs, Localizable strings |
 | `build.gradle` with compose / android | Android | composables, `res/values`, themes |
@@ -56,7 +56,7 @@ Save captures under `.ux/captures/baseline/<screen-slug>.png` and reference them
 From `${CLAUDE_PLUGIN_ROOT}/templates/product.md` and `${CLAUDE_PLUGIN_ROOT}/templates/inventory.md`: fill **every** placeholder from what you found — no template text left, no invented facts; unknowns go under `Known gaps`.
 
 `product.md`:
-- **Platform** — what the user runs, not what the code is written in: a web UI in Electron or Tauri is `desktop (Electron)` / `desktop (Tauri)`, never `web`; a Unity panel is `game-engine tool (Unity)` even when it is a Unity build; several surfaces (a web app and a mobile app, an editor tool also shipped standalone) are each listed with the folder that holds them. `expert-platform` applies one block per surface named here.
+- **Platform** — what the user runs, not what the code is written in: a web UI in Electron or Tauri is `desktop (Electron)` / `desktop (Tauri)`, never `web`; a game-engine UI is `game-engine tool (<engine>)` wherever it runs, and the line says where — `game-engine tool (Unity editor)` for windows and panels of the editor, `game-engine tool (Unity), shipped as a standalone build for Windows and macOS` for a UI that runs in the player: a build has no host editor, and `expert-platform` and `/ux:audit` learn it from this line; several surfaces (a web app and a mobile app, an editor tool also shipped standalone) are each listed with the folder that holds them. `expert-platform` applies one block per surface named here.
 - **Devices & input** — every input the UI handles (mouse + keyboard, touch, pen, gamepad) and the smallest width it is built for, with where that comes from: the smallest breakpoint found, the narrowest a panel docks, the phone widths targeted. `expert-visual` and `expert-platform` take widths and inputs from this line; the inventory's Breakpoints row only records the token values.
 - **Runs with** — the command or URL that worked in Step 3; when none did, the dev command found, marked `(untested)`; no command found, or no UI yet → `none found`, never a guessed one. `/ux:audit` and `/ux:implement` launch the app from this line.
 - **Vocabulary** — when the project has a glossary, the section opens with its path (`expert-content` and `review-content` look for it in `.ux/` and `CLAUDE.md`) and mirrors its terms; without one, the terms the UI strings and the README already use, and no invented definition.

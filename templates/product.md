@@ -9,7 +9,7 @@
 
 ## Platform & surface
 
-- **Platform:** [web / desktop (Electron, Tauri, native) / mobile / game-engine tool (Unity, Godot, Unreal) / terminal]
+- **Platform:** [web / desktop (Electron, Tauri, native) / mobile / game-engine tool (Unity, Godot, Unreal — inside the editor, or shipped as a standalone build) / terminal]
 - **Devices & input:** [mouse + keyboard / touch / pen / gamepad — typical screen sizes and window layouts]
 - **Runs with:** [dev command or URL used to launch it locally, if known]
 
