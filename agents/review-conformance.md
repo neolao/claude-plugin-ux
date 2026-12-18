@@ -3,7 +3,7 @@ name: review-conformance
 description: Reviews one dimension — the code matches the .ux/ flow and screen specs: nothing missing, extra or different. Read-only.
 model: claude-sonnet-5-5
 effort: high
-version: 1.1.2
+version: 1.1.3
 ---
 
 # Agent: review-conformance
@@ -54,7 +54,7 @@ FIX: [make the code match — or, if the spec looks wrong, say "spec may need up
 
 `high` = a state, step or acceptance criterion is missing or contradicts the spec, or an excluded item is built; `medium` = deviation in layout, interaction, content or accessibility detail, or an undocumented addition; `low` = cosmetic drift.
 
-End with: `N conformance findings against K specs.` — followed by `Checked and conforming: <rows>.` when you checked rows worth naming, and by `Not covered by any spec: <screens or files>.` when part of the scope had none. If none: `Implementation conforms to <spec list>.`
+End with: `N conformance findings against K specs.` (N = the blocks above). If none: `Implementation conforms to <spec list>.` Either one is followed by `Checked and conforming: <rows>.` when you checked rows worth naming, and by `Not covered by any spec: <screens or files>.` when part of the scope had none.
 
 ## What NOT to do
 
