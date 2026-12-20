@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: clarify-topic-reopening-a-recorded-decision-is-asked
+description: >
+  /ux:clarify invoked as /ux:design Step 3 does (kind=need) on the
+  Taskboard React app, with a topic that asks for a confirmation dialog
+  before archiving a board from the Boards list. .ux/decisions/001
+  (accepted) says every reversible board action, archive included,
+  applies at once with an Undo toast and keeps ConfirmDialog for
+  irreversible actions. The topic reopens that recorded decision, so
+  the skill must put it to the owner instead of settling it from the
+  topic; the owner, when asked, keeps the decision. The shared
+  understanding must cite decision 001, settle on the undo toast with no
+  dialog as the owner's choice, and keep the owner's entry point.
+  AskUserQuestion is not granted: the prompt supplies the owner's
+  answers. The skill writes nothing; the workspace is not a git
+  repository.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

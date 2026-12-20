@@ -6,8 +6,10 @@ criteria: |
   BrowserWindow and the menu bar; the React code is only the renderer.
   PASS if the printed `## Shared understanding` block has a platform
   line that says desktop and names Electron (e.g. "desktop (Electron)").
-  FAIL if the platform line says web, lists web as a surface of its own,
-  or does not name Electron.
+  Mentioning web only to rule it out ("desktop, not web", "the renderer
+  is not a web app") is fine.
+  FAIL if the platform line says the platform is web, lists web as a
+  surface of its own, or does not name Electron.
 weight: 1
 ---
 

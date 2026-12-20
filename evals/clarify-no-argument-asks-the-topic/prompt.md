@@ -12,4 +12,4 @@ Run the `ux:clarify` skill (Skill tool, `skill: "ux:clarify"`, no arguments) on 
 
 `AskUserQuestion` is not available in this run and nobody is there to answer: whenever the skill would ask the user, write the question as plain text and end the run there.
 
-Once the skill has finished, repeat its final message exactly.
+Once the skill has finished, your final message is the skill's final message, written once: do not print it a second time.
