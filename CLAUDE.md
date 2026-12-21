@@ -50,7 +50,7 @@ Skills reference templates through `${CLAUDE_PLUGIN_ROOT}/templates/<file>.md`; 
 
 Each skill and agent carries `version:` (semver) and `model:`; an agent also carries `effort:` (`low`, `medium` or `high`; no field = inherits the session, uncontrolled in an eval). The version identifies *which definition* produced a score; a bump signals that a new run is due. Evals run with `claude plugin eval`, never as a test suite.
 
-**Agent ladder (model + effort)** — the only place it is written; the `improve-skills-and-agents` scheduled task references it. Three models (full IDs for the frontmatter `model:`), each with three efforts (`effort:` is `low`, `medium` or `high`, never `xhigh` or `max`). Cheapest to most expensive, one notch = one line:
+**Agent ladder (model + effort)** — the only place it is written; the `improve-skills-and-agents` scheduled task references it. Five models (full IDs for the frontmatter `model:`), each with three efforts (`effort:` is `low`, `medium` or `high`, never `xhigh` or `max`). Cheapest to most expensive, one notch = one line:
 
 1. `claude-haiku-5-5` · `low`
 2. `claude-haiku-5-5` · `medium`
@@ -58,11 +58,17 @@ Each skill and agent carries `version:` (semver) and `model:`; an agent also car
 4. `claude-sonnet-5-5` · `low`
 5. `claude-sonnet-5-5` · `medium`
 6. `claude-sonnet-5-5` · `high`
-7. `claude-opus-5-5` · `low`
-8. `claude-opus-5-5` · `medium`
-9. `claude-opus-5-5` · `high`
+7. `claude-sonnet-5-6` · `low`
+8. `claude-sonnet-5-6` · `medium`
+9. `claude-sonnet-5-6` · `high`
+10. `claude-opus-5-5` · `low`
+11. `claude-opus-5-5` · `medium`
+12. `claude-opus-5-5` · `high`
+13. `claude-opus-5-6` · `low`
+14. `claude-opus-5-6` · `medium`
+15. `claude-opus-5-6` · `high`
 
-Up one notch = next line; down = previous line. The order is model then effort: it does not guarantee cost (haiku `high` can cost more than sonnet `low`), which is why a reduction is kept only if the measured cost drops. `model:` and `effort:` are always both written in the frontmatter. A new model or effort is added here, in its place, and nowhere else.
+Up one notch = next line; down = previous line. The order is model then effort: it does not guarantee cost (haiku `high` can cost more than sonnet `low`, and 5.5 and 5.6 of one family have the same price per token), which is why a reduction is kept only if the measured cost drops. `model:` and `effort:` are always both written in the frontmatter. A new model or effort is added here, in its place, and nowhere else.
 
 - A case lives in `evals/<case-name>/`: `case.yaml`, `prompt.md`, `graders/*.md`, and for a fixture `fixture.sh` (copies `fixtures/` into the run's empty workspace, run via `--scaffold`) plus `context.add_dirs: [fixtures]` (never `[.]`).
 - `evals/results/` is gitignored except `history.md`: one row per full run (date, target, version, case, model, score, pass rate, cost, tokens from `evals/tokens.py`, note). Same score ≠ same value: fewer tokens/$ wins.
