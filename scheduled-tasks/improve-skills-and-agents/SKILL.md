@@ -40,7 +40,7 @@ Pick the target whose first pending objective has the lowest number. On a tie, p
 ## 2. Working on the target, in this order
 1. **Evaluate**: run each of its cases that has no non-obsolete row.
 2. **Fix**: as long as one of its cases is below 1.00, apply section 4.
-3. **Cut the cost**: once all its cases are at 1.00, try to reduce its consumption, by lowering its (model, effort) pair one notch of the `CLAUDE.md` ladder (agents only), and/or by trimming its prompt. Re-run all its cases. Keep the reduction only if they all stay at 1.00 **and** the cost is lower than the latest row of each case. Otherwise, revert; a row records the attempt.
+3. **Cut the cost**: once all its cases are at 1.00, try to reduce its consumption, by lowering its (model, effort) pair one notch of the `CLAUDE.md` ladder (agents only), and/or by trimming its prompt. Re-run all its cases. Keep the reduction only if they all stay at 1.00 **and** the cost is lower than the latest row of each case. For an agent, a row whose note does not say `main agent claude-sonnet-5-5` is not a cost reference: before the attempt, first re-run each such case on the version in place, with its own row. Otherwise, revert; a row records the attempt.
 4. **Harden**: skip this step, and say so in the final report, as long as a case of the repo was never run (objective 2 of section 1, excluded targets left out): measuring what exists comes before writing one more case. The run then ends here. Otherwise, add **a single** new case, more elaborate but relevant, meant to try to lower the score. Follow the case rules of `CLAUDE.md` (a fixture never names the defect it contains, one grader = one verifiable claim, the injected prompt reproduces the skill's contract word for word, a case must be able to reach 1.00). Run it. If it is below 1.00, apply section 4. The run then ends, even if the target passes this new case.
 
 ## 3. Running a case
@@ -54,6 +54,8 @@ claude plugin eval . --case '<case-name>' --scaffold --judge-model claude-sonnet
 python3 evals/tokens.py evals/results/<case-name> --cleanup
 ```
 Case that grants `Bash` (its `allowed_tools`, or the `--allow-tools` its definition calls for): read `evals/docker/README.md` first, then run `zsh -ic 'cd ~/workspace/claude-plugin-ux && evals/docker/run.sh <case-name> --allow-tools <case tools>'`. The `zsh -ic` is required: the app does not pass `CLAUDE_CODE_OAUTH_TOKEN` to the commands it runs, only `~/.zshrc` provides it. The script adds the canonical flags itself and runs `tokens.py` in the same container. If `CLAUDE_CODE_OAUTH_TOKEN` is missing, never remove `Bash` from the case to run it on the host: document the blocker in the note and move on to the next objective.
+
+**Agent case**: always add `--model claude-sonnet-5-5` to the command, on the host as in Docker. It pins the main agent, which only relays; the agent under test keeps its frontmatter `model:`. Without it the main agent is the harness default, which changes over time and changes the run's cost with it. Write `main agent claude-sonnet-5-5` in the row's note. Skill cases take no `--model`.
 
 Do not improvise another command, and never run a global `rm -rf /private/tmp/e-*`: `tokens.py --cleanup` deletes exactly the run's directories.
 The judge is always `claude-sonnet-5-5`, by its full ID: the `sonnet` alias changes model over time (it resolves to Sonnet 5.6 since 2026-12-22 at the latest), which would make scores incomparable. Never change it, and never replay a case with another judge to get a score through.

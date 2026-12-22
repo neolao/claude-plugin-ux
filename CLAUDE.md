@@ -72,6 +72,7 @@ Up one notch = next line; down = previous line. The order is model then effort: 
 
 - A case lives in `evals/<case-name>/`: `case.yaml`, `prompt.md`, `graders/*.md`, and for a fixture `fixture.sh` (copies `fixtures/` into the run's empty workspace, run via `--scaffold`) plus `context.add_dirs: [fixtures]` (never `[.]`).
 - `evals/results/` is gitignored except `history.md`: one row per full run (date, target, version, case, model, score, pass rate, cost, tokens from `evals/tokens.py`, note). Same score ≠ same value: fewer tokens/$ wins.
+- **An agent case always runs with `--model claude-sonnet-5-5`**: it pins the main agent, which only relays; the agent under test keeps its frontmatter `model:`. The harness default changes over time and changes the run's cost with it. The row's note says `main agent claude-sonnet-5-5`; an agent row without it keeps a valid score, but its cost is not a reference. Skill cases take no `--model`.
 - **Changing a case retires its history**: mark the case's existing rows with ⚠️ in the Case cell and open the note with `**Obsolete (YYYY-MM-DD):** <what changed>`; never delete a row or touch its figures.
 - **A fixture never names its defect**; comments say where code is called from, never what is wrong. Clean code does not defend itself.
 - **One grader = one verifiable claim**, each with its own anchor in the fixture.
