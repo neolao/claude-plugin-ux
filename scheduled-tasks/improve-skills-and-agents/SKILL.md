@@ -31,8 +31,8 @@ An agent always sets both `model:` and `effort:` in its frontmatter; `effort` is
 
 ## 1. Choosing the target
 For each target, its first pending objective is the first one that applies:
-1. one of its cases has no non-obsolete row in `evals/results/history.md` (search for `<case-name> |` without the leading pipe: an obsolete row has ⚠️ in the Case cell);
-2. the latest non-obsolete row of one of its cases is below 1.00;
+1. one of its cases is **failing**: its latest non-obsolete row is below 1.00. A row for an attempt that was not kept (a reverted cost cut, pruning or fix) does not count: take the latest row of the version in place;
+2. one of its cases was **never run**: no non-obsolete row in `evals/results/history.md` (search for `<case-name> |` without the leading pipe: an obsolete row has ⚠️ in the Case cell);
 3. all its cases are at 1.00.
 A target with a case whose latest row is marked `**Manual follow-up needed:**` is excluded: that case is in the user's hands.
 Pick the target whose first pending objective has the lowest number. On a tie, pick the one whose most recent row is the oldest.
@@ -41,7 +41,7 @@ Pick the target whose first pending objective has the lowest number. On a tie, p
 1. **Evaluate**: run each of its cases that has no non-obsolete row.
 2. **Fix**: as long as one of its cases is below 1.00, apply section 4.
 3. **Cut the cost**: once all its cases are at 1.00, try to reduce its consumption, by lowering its (model, effort) pair one notch of the `CLAUDE.md` ladder (agents only), and/or by trimming its prompt. Re-run all its cases. Keep the reduction only if they all stay at 1.00 **and** the cost is lower than the latest row of each case. Otherwise, revert; a row records the attempt.
-4. **Harden**: add **a single** new case, more elaborate but relevant, meant to try to lower the score. Follow the case rules of `CLAUDE.md` (a fixture never names the defect it contains, one grader = one verifiable claim, the injected prompt reproduces the skill's contract word for word, a case must be able to reach 1.00). Run it. If it is below 1.00, apply section 4. The run then ends, even if the target passes this new case.
+4. **Harden**: skip this step, and say so in the final report, as long as a case of the repo was never run (objective 2 of section 1, excluded targets left out): measuring what exists comes before writing one more case. The run then ends here. Otherwise, add **a single** new case, more elaborate but relevant, meant to try to lower the score. Follow the case rules of `CLAUDE.md` (a fixture never names the defect it contains, one grader = one verifiable claim, the injected prompt reproduces the skill's contract word for word, a case must be able to reach 1.00). Run it. If it is below 1.00, apply section 4. The run then ends, even if the target passes this new case.
 
 ## 3. Running a case
 A new or modified case is first validated with `--runs 1`. That validation run gets no row in history.md; only the full run that follows does.
