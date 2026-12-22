@@ -48,7 +48,7 @@ A new or modified case is first validated with `--runs 1`. That validation run g
 
 Case without `Bash`, on the host, from the repo root — **the canonical command**, both lines together:
 ```bash
-claude plugin eval . --case '<case-name>' --scaffold --judge-model sonnet \
+claude plugin eval . --case '<case-name>' --scaffold --judge-model claude-sonnet-5-5 \
   --ablation none --keep-temp --trust-plugin --no-publish \
   --output-dir evals/results/<case-name>
 python3 evals/tokens.py evals/results/<case-name> --cleanup
@@ -56,7 +56,7 @@ python3 evals/tokens.py evals/results/<case-name> --cleanup
 Case that grants `Bash` (its `allowed_tools`, or the `--allow-tools` its definition calls for): read `evals/docker/README.md` first, then run `zsh -ic 'cd ~/workspace/claude-plugin-ux && evals/docker/run.sh <case-name> --allow-tools <case tools>'`. The `zsh -ic` is required: the app does not pass `CLAUDE_CODE_OAUTH_TOKEN` to the commands it runs, only `~/.zshrc` provides it. The script adds the canonical flags itself and runs `tokens.py` in the same container. If `CLAUDE_CODE_OAUTH_TOKEN` is missing, never remove `Bash` from the case to run it on the host: document the blocker in the note and move on to the next objective.
 
 Do not improvise another command, and never run a global `rm -rf /private/tmp/e-*`: `tokens.py --cleanup` deletes exactly the run's directories.
-The judge is always sonnet: never change it, and never replay a case with another judge to get a score through.
+The judge is always `claude-sonnet-5-5`, by its full ID: the `sonnet` alias changes model over time (it resolves to Sonnet 5.6 since 2026-12-22 at the latest), which would make scores incomparable. Never change it, and never replay a case with another judge to get a score through.
 
 ## 4. Score below 1.00
 Read the trace to find who is at fault:

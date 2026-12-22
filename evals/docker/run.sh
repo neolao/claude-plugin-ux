@@ -33,7 +33,7 @@ docker run --rm \
   bash -c '
     set -uo pipefail
     out="$1"; case_glob="$2"; shift 2
-    claude plugin eval . --case "$case_glob" --scaffold --judge-model sonnet \
+    claude plugin eval . --case "$case_glob" --scaffold --judge-model claude-sonnet-5-5 \
       --ablation none --keep-temp --trust-plugin --no-publish \
       --output-dir "$out" "$@"
     status=$?
